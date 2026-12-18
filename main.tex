@@ -1,0 +1,2129 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[margin=1in]{geometry}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={The low-intensity time constant of four-dimensional random interlacements},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\capc}{cap}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}
+\title{The low-intensity time constant of four-dimensional random interlacements}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research in partnership with Axia through the BRAG Research Partnership.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the metric on edges traversed by random interlacements on \(\Z^4\)
+at level \(u\), the time constant in every unit direction is asymptotic
+to \((\gamma/\sqrt{\kappa})u^{-1/2}\), uniformly in direction.
+Here \(\gamma\) is the single-walk graph distance constant on the
+scale \(n/\sqrt{\log n}\) and \(\kappa=\pi^2/8\) is the range capacity
+constant on the scale \(n/\log n\). At an occupied origin the rescaled
+chemical balls converge locally with their spatial positions to a tree
+of branching Brownian motion with two initial particles and ternary
+branching at rate one. An exploration on sparse grids gives the upper
+bound for the time constant. A count of paths of time blocks and a
+two-region comparison give the lower bound.
+\end{abstract}
+
+\noindent\emph{Keywords.} Random interlacements, chemical distance,
+random walk trace, capacity, branching Brownian motion.
+
+\section{The interlacement metric}\label{sec:s1}
+
+\v{C}ern\'y and Popov \cite[Remark~1.2]{CP} asked how the shape
+and size of an intrinsic ball in the interlacement set change at low
+intensity. They used all lattice edges between occupied vertices. Here
+we use only edges traversed by a trajectory. For this metric in
+dimensions at least five, Hern\'andez-Torres, Procaccia and Rosenthal
+\cite{HPR} obtained an upper bound of order \(u^{-1/2}\) and a lower
+bound with an arbitrarily small loss in the exponent. Hern\'andez-Torres, Li, Procaccia
+and Shiraishi \cite[Thm.~1.1 and Open problem~3]{HLPS} proved that the
+shape becomes Euclidean in those dimensions and asked whether the
+same holds in dimensions three and four. We prove that in dimension
+four the limiting shape is a Euclidean ball. We also determine its
+radius from two constants for a single random walk.
+
+The obstruction to using a higher-dimensional proof is visible on
+one walk. As observed in \cite[Remark~1.3]{HLPS}, dividing a walk
+into pieces of length equal to the fourth root of the original
+length doubles the leading cost if we add the distances on the
+separate traces. The logarithm in the distance scale is responsible.
+In Lemma~\ref{lem:metric} we use pieces whose logarithmic lengths
+are asymptotic to the logarithm of the original length. We then
+control the saving from shortcuts by comparing with the distance
+between the original endpoints.
+
+Two results for one walk determine the scales. Asselah, Schapira and
+Sousi \cite[Thm.~1.1]{ASS} computed the leading capacity of its range.
+Shiraishi and Watanabe \cite[Thm.~1.1]{SW} obtained the expected
+distance between its endpoints to leading order in the graph of
+edges that it traverses. The two logarithmic corrections cancel when
+distance is measured per unit of displacement. To determine the
+coefficient one must also control how often a path can change walks,
+including returns to a walk used earlier. The absence of double points
+in four-dimensional Brownian motion, due to Dvoretzky, Erd\H{o}s and
+Kakutani \cite[Thm.~2]{DEK}, enters the description of the limiting ball.
+
+\phantomsection\label{n:at37}Let \(\I^u\) be the graph of vertices and edges traversed by random interlacements on
+\(\Z^4\) at intensity \(u>0\), and let \(D_u\) denote graph distance. For a finite set
+\(K\), its capacity is \(\capc(K)=\sum_{x\in K}\PP_x(S_j\notin K\text{ for all }j\ge1)\),
+where \(S\) is nearest-neighbor simple random walk and \(\PP_x\) starts it at \(x\).
+\phantomsection\label{n:at41}We use the entrance law of Sznitman \cite[Thm.~1.1]{Sz}.
+The Poisson intensity of trajectories meeting \(K\) is \(u\capc(K)\).
+For nonempty \(K\) the entrance site has probability \(e_K(x)/\capc(K)\),
+where \(e_K(x)\) is the summand above on \(K\) and zero off \(K\).
+Given that site, the future is ordinary walk and the independent reversed
+past is walk conditioned to avoid \(K\) after time zero. For connectivity
+along traversed edges see Procaccia and Tykesson \cite{PT}. For the
+fixed-intensity norm we use
+\cite[eq.~(1)]{HLPS}, with the metric distinction explained
+in \cite[pp.~2--3]{HPR}.
+\phantomsection\label{n:at47}For \(x\in\R^4\), write \([x]_u\) for its Euclidean-nearest traversed vertex, with
+\phantomsection\label{n:at48}lexicographic tie-breaking. At fixed \(u\), define the time constant by
+\[
+ \rho_u(v)=\lim_{m\to\infty}\frac{D_u([0]_u,[mv]_u)}{m}
+ \qquad (v\in\R^4),
+\]
+with convergence in probability. This deterministic norm is known to
+become rotationally invariant after coordinate normalization in
+dimensions at least five \cite[Thm.~1.1]{HLPS}. The question in dimension four is whether
+\[
+ \lim_{u\downarrow0}\ \sup_{|v|=1}
+ \left|\frac{\rho_u(v)}{\rho_u(e_1)}-1\right|=0,
+\]
+where \(|\cdot|\) is Euclidean length and \(e_1\) is the first coordinate vector
+\cite[\S1.2, Open problem 3]{HLPS}. Corollary~\ref{cor:answer}
+answers this question affirmatively. More precisely, with
+\(\kappa,\gamma\) as in the scales preceding Theorem~\ref{thm:switch},
+\[
+ \lim_{u\downarrow0}\sup_{|v|=1}
+ \left|\sqrt u\,\rho_u(v)-\gamma/\sqrt\kappa\right|=0.
+\]
+
+\phantomsection\label{n:at64}For clarity we justify the passage from lattice directions in
+\cite[eq.~(1)]{HLPS} to the limit used here. Fix \(u\). Rounding a
+deterministic target to a lattice site changes the location of its
+projection by a tight amount, uniformly in the target. Indeed, by
+translation the distance from the rounded site to the graph has a
+fixed law. With probability arbitrarily close to one both projections
+then lie in a ball of fixed radius around the rounded site. By
+connectivity the maximum distance in the full graph between its
+vertices in that ball is finite almost surely, taking the maximum to
+be zero for an empty ball. Its law is independent of the center.
+This also handles any bounded change of target and any choice of a
+nearest vertex.
+
+For a rational direction \(w\), round the scale \(m\) down to a multiple
+of a common denominator and apply the lattice limit. For a general
+\(v\), join the rounded sites for \(mv\) and \(mw\) by four coordinate
+segments and project their endpoints. By translation invariance and
+the limits along the axes, the sum of the four graph distances divided
+by \(m\) converges in probability to
+\(\sum_{i=1}^4 |v_i-w_i|\rho_u(e_i)\), where \(v_i,w_i\) are coordinates
+and \(e_i\) is the \(i\)-th coordinate vector. A segment of bounded length
+contributes zero to this limit. The triangle inequality and continuity
+of the norm give the claimed limit by taking rational \(w\) arbitrarily
+close to \(v\).
+
+\paragraph{From a single trajectory to long paths.}
+Between opportunities to switch trajectories, the typical displacement
+is of order \(u^{-1/2}\sqrt{\log(1/u)}\). The cost is of order
+\(u^{-1}\sqrt{\log(1/u)}\). We give the precise scales just before
+Theorem~\ref{thm:switch}.
+Theorems~\ref{thm:switch} and~\ref{thm:ball} describe one switch and
+then all the paths within a bounded multiple of this cost. In those units
+the limiting branching process has mean growth exponent \(2\) and
+one-coordinate variance rate \(1/4\). Its propagation speed is one.
+
+Two arguments address the passage to the time constant at fixed \(u\).
+The upper bound (Theorem~\ref{thm:upper}) uses finite families of paths
+on a sparse grid. The grid makes the total influence of distant observations
+summable without a fixed loss in travel speed. For the lower bound
+(Theorem~\ref{thm:lower}), a path is encoded by strings of consecutive
+time blocks. Returns to the same trajectory across a gap have small weight.
+The number of ways to change strings contributes exponent \(2\) per unit
+time, and the displacement tilt contributes another \(2\). At speeds
+above one these contributions are outweighed by the displacement penalty.
+The resulting bounds for individual regions extend to larger distances
+by separating two fast crossings.
+
+Sections~\ref{sec:s2}--\ref{sec:s4} compare graph distance with
+walk time up to the first switch. Sections~\ref{sec:s5}--\ref{sec:ball}
+treat subsequent switches. The upper bound uses the grid in
+Section~\ref{sec:frame}, the branching estimate in Section~\ref{sec:speed}
+and the exploration in Section~\ref{sec:trial}. The block count
+and the passage to large regions occupy Sections~\ref{sec:blocks}--\ref{sec:lower}.
+Section~\ref{sec:s15} gives a shorter criterion for the shape alone.
+
+\paragraph{Scales and notation.}
+\phantomsection\label{n:at82}Throughout, positive constants \(C,c\) may change from line to line.
+For a real number \(x\), \(|x|\) is its absolute value and
+\(\sqrt{x}\) denotes the nonnegative square root for \(x\ge0\).
+We use natural logarithms, with inverse \(\exp(x)=e^x\), and write
+\(\pi\) for the circular constant.
+
+\phantomsection\label{n:at84}Write \(M_u\) for the vertices visited by at least two distinct trajectories. Under
+\(\PP(\,\cdot\mid 0\in\I^u)\), let \(L_u=D_u(0,M_u)\), the minimum distance to this
+set, and let \(Y_u\) be the lexicographically first minimizer. Define the cost scale \(h_n\) and the time scale \(n_u\) by
+\[
+ \kappa=\pi^2/8,\qquad h_n=\gamma n/\sqrt{\log n}\quad(n\ge2),\qquad
+ n_u=\left\lfloor\frac{\log(1/u)}{\kappa u}\right\rfloor .
+\]
+\phantomsection\label{n:at91}Here \(\gamma>0\) is the leading constant in the expected endpoint graph distance of an
+\(n\)-step walk on its own finite traversed trace \cite[Thm.~1.1]{SW}. The notation
+\(n_u\) is used only for \(u\) small enough that \(n_u\ge2\). In particular
+\(u\kappa n_u/\log n_u\to1\) and
+\(\sqrt u\,h_{n_u}/\sqrt{n_u}\to\gamma/\sqrt\kappa\).
+
+\begin{theorem}\label{thm:switch}
+\phantomsection\label{n:at98}Under the law conditioned on \(0\in\I^u\), as \(u\downarrow0\),
+\[
+ \left(\frac{L_u}{h_{n_u}},\frac{Y_u}{\sqrt{n_u}}\right)
+ \ \Longrightarrow\
+ \left(E,\frac{\sqrt E}{2}Z\right),
+\]
+where \(E\) has the exponential law of rate \(2\), and \(Z\) is an independent
+standard Gaussian vector in \(\R^4\). In particular the limiting direction is
+uniform on the unit sphere and independent of the limiting distance.
+\end{theorem}
+
+In words, the first switch has an asymptotically exponential cost
+in the displayed units. The chance that it costs more than \(h_{n_u}\) tends to
+\(e^{-2}\). Each direction of the initial walk
+has its own limiting clock of rate one. Taking the earlier ring
+explains the factor two. To use these clocks we must first control
+how much distance a shortcut can save along one walk.
+
+\section{The metric on a finite trace}\label{sec:s2}
+
+\phantomsection\label{n:at111}Put \(G[i,j]\) for the graph of the edges taken by \(S\) between integer times
+\(i\) and \(j\), including both endpoint vertices. Write \(R[i,j]\) for its vertex set.
+All intervals of walk indices below have integer endpoints, with floors understood
+for real nonnegative lengths. We write \(o_{\PP}(a_n)\) for an error divided by \(a_n\)
+that tends to zero in probability.
+
+\begin{lemma}\label{lem:metric}
+\phantomsection\label{n:at118}For an ordinary walk of \(N\) steps and \(d_N\) the metric of \(G[0,N]\),
+\[
+ \max_{0\le i\le j\le N}
+ \left|d_N(S_i,S_j)-\frac{j-i}{N}h_N\right|=o_{\PP}(h_N).
+\]
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at125}Write \(a_k=\EE[d_k(S_0,S_k)]\). By \cite[Thm.~1.1]{SW}, \(a_k/h_k\to1\).
+Divide \([0,N]\) into consecutive blocks of \(m=\lfloor N/(\log N)^2\rfloor\)
+steps and a final block of fewer than \(m\) steps if needed. Consider \(N\) large.
+For each block let \(H_j\) be the endpoint distance in that block's own graph.
+These variables are independent because they are translation-invariant functions of
+disjoint increments. Let \(F(i)\) sum the \(H_j\) of blocks completed by index \(i\).
+Since \(\log m/\log N\to1\) and the last block costs at most \(m=o(h_N)\),
+\[
+ \max_{0\le i\le N}|\EE F(i)-i h_N/N|=o(h_N).
+\]
+The sum of the variances is at most \((N/m+1)m^2=o(h_N^2)\).
+Kolmogorov's maximal inequality gives the same uniform approximation for \(F(i)\)
+\phantomsection\label{n:at137}with error \(o_{\PP}(h_N)\). The surplus \(A=F(N)-d_N(S_0,S_N)\) is nonnegative
+by concatenation. Its expectation is \(o(h_N)\), giving \(A=o_{\PP}(h_N)\).
+
+For \(i\le j\), join partial blocks in chronological order and use block geodesics
+on complete blocks. This gives \(d_N(S_i,S_j)\le F(j)-F(i)+2m\), also when both
+times belong to one block. Apply the same upper bound to the prefix and suffix
+in the triangle inequality from \(S_0\) to \(S_N\). It gives
+\(d_N(S_i,S_j)\ge F(j)-F(i)-A-4m\). These two deterministic bounds yield the assertion.
+\end{proof}
+
+\section{The rooted trajectory and its distant tails}\label{sec:s3}
+
+\phantomsection\label{n:at149}Let \(W=(W_k)_{k\in\Z}\) be a trajectory rooted at its first visit to \(0\) under
+the interlacement entrance law at \(\{0\}\), and \(\T\) its graph with metric \(d_\T\).
+Its positive arm is an ordinary walk from \(0\). Independently, its negative arm is a
+walk from \(0\) conditioned to avoid \(0\) after time zero. Before this conditioning,
+use two independent ordinary arms. The conditioning event has fixed positive
+probability by transience. Thus events of probability tending to one for the two
+ordinary arms retain this property under the rooted law.
+
+\phantomsection\label{n:at157}In the notation \(R[i,j]\) and \(G[i,j]\) we now use \(W\). Before conditioning,
+\(G[-a,b]\), translated by \(-W_{-a}\), is the trace of an ordinary \((a+b)\)-step
+walk from \(0\). Indeed its increments read in increasing index order are the
+reversed, sign-changed increments of the negative arm followed by the positive-arm
+increments. In particular for fixed \(s,t\ge0\),
+\begin{equation}\label{eq:cap}
+ \frac{\log n}{n}\capc\big(R[-\lfloor sn\rfloor,\lfloor tn\rfloor]\big)
+ \ \xrightarrow{\PP}\ \kappa(s+t).
+\end{equation}
+For \(s+t>0\) this follows from the range capacity law \cite[Thm.~1.1]{ASS},
+then from the positive-probability conditioning. At \(s=t=0\) the capacity is constant.
+
+\begin{lemma}\label{lem:tail}
+\phantomsection\label{n:at170}For fixed \(T>0\) put \(k=\lfloor Tn\rfloor\).
+With probability tending to one neither tail of \(W\) beyond index magnitude \(3k\)
+visits \(R[-2k,2k]\). On events with probability tending to one every path from
+\(0\) of length at most \(3Th_n/2\) in \(\T\) uses only edges of \(G[-3k,3k]\).
+Moreover,
+\[
+ \max_{|i|\le k}\left|d_\T(0,W_i)/h_n-|i|/n\right|\xrightarrow{\PP}0 .
+\]
+\phantomsection\label{n:at178}For fixed \(0<\epsilon<t\) the vertex set \(B_\T(0,th_n)\) of the closed intrinsic
+ball lies, with probability tending to one, between
+\(R[-\lfloor(t-\epsilon)n\rfloor,\lfloor(t-\epsilon)n\rfloor]\)
+and \(R[-\lfloor(t+\epsilon)n\rfloor,\lfloor(t+\epsilon)n\rfloor]\), in that order.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at184}For an ordinary walk from \(z\) and finite \(K\), the last-exit formula gives
+\[
+ \PP_z(S[k,\infty)\cap K\ne\varnothing)
+ =\sum_{x\in K}e_K(x)\sum_{j\ge k}\PP_z(S_j=x)
+ \le \min\{1,C\capc(K)/k\}\quad(k\ge1),
+\]
+where \(e_K(x)=\PP_x(S_j\notin K\text{ for all }j\ge1)\).
+\phantomsection\label{n:at191}Here \(\sup_{z,x}\PP_z(S_j=x)\le C(j+1)^{-2}\), including both lattice parities.
+For example Fourier inversion bounds this supremum by the integral of
+\(|\sum_{\ell=1}^4\cos(\theta_\ell)/4|^j\) against normalized Haar measure on the
+four-dimensional torus. Its two points of modulus one have quadratic decay, and the
+complement of fixed neighborhoods has modulus bounded away from one.
+For ordinary arms apply the last-exit bound separately from each end of the central
+segment, conditional on that segment, with \(K=R[-2k,2k]\).
+By \eqref{eq:cap} the bounded upper bound tends to zero in probability, hence in
+mean. Transfer the conclusion to the rooted law.
+
+Lemma~\ref{lem:metric} applied to the translated \(6k\)-step trace gives, uniformly
+in \(|i|\le3k\), distance from \(0\) to \(W_i\) in the finite graph equal to
+\((|i|/n+o_{\PP}(1))h_n\), since \(h_{6k}/(6k)\sim h_n/n\). The same conditioning
+transfer applies. At the first use of an edge outside the finite graph, its departure
+vertex is a vertex of the finite graph touched by an exterior tail (including
+\(W_{\pm3k}\)). On the tail-avoidance event it has no index in \([-2k,2k]\).
+Reaching it in the finite graph already costs at least \((2T-o_{\PP}(1))h_n\).
+This gives the path assertion. A finite-graph shortest path to \(W_i\) with
+\(|i|\le k\) costs at most \((T+o_{\PP}(1))h_n\), so the same distance holds in the
+full trace with probability tending to one.
+For the ball inclusions choose \(T>2(t+\epsilon)\). All paths in the ball
+stay in the finite graph, whose uniform distance estimate bounds the absolute
+index of every vertex they reach. The same estimate gives the inner inclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:ball}
+For every \(t\ge0\),
+\[
+ \frac{\log n}{n}\capc\big(B_\T(0,th_n)\big)\xrightarrow{\PP}2\kappa t .
+\]
+In particular, as \(r\to\infty\),
+\(\sqrt{\log r}\,\capc(B_\T(0,r))/r\xrightarrow{\PP}2\kappa/\gamma\).
+\end{corollary}
+\begin{proof}
+Capacity is monotone, since \(u\capc(K)\) is the intensity of trajectories hitting \(K\).
+Apply Lemma~\ref{lem:tail} and \eqref{eq:cap}, then send \(\epsilon\downarrow0\).
+At zero the ball is a singleton. For general \(r\) take \(n\) with
+\(h_n\le r<h_{n+1}\) on the eventually increasing part of the sequence.
+Here \(h_{n+1}/h_n\to1\) and \(\log h_n/\log n\to1\).
+\end{proof}
+
+\section{The first switch}\label{sec:s4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:switch}]
+\phantomsection\label{n:at235}Write \(N_0\) for the number of trajectories through \(0\). Its distribution is
+Poisson with mean \(u\capc(\{0\})\), so \(\PP(N_0=1\mid N_0>0)\to1\).
+Conditional on \(N_0=1\), the unique trajectory \(W\) has the rooted law above.
+The other trajectories form an independent Poisson process on trajectories avoiding \(0\).
+Denote their joint vertex set by \(J\). For \(K\) containing \(0\), fixed given \(W\),
+the conditional mean number of these other trajectories meeting \(K\) is exactly
+\(u(\capc(K)-\capc(\{0\}))\), by restriction of the Poisson process.
+
+\phantomsection\label{n:at243}Let \(\tau_+=\inf\{k\ge0:W_k\in J\}\) and
+\(\tau_-=\inf\{k\ge0:W_{-k}\in J\}\). Each is finite almost surely, by the
+capacity strong law along its own arm and the Poisson void probability. For \(n=n_u\),
+\(u\kappa n/\log n\to1\). For fixed \(s,t\ge0\), the exact conditional probability is
+\begin{align}
+ &\PP(\tau_->\lfloor sn\rfloor,\,\tau_+>\lfloor tn\rfloor\mid W,N_0=1)
+ \notag\\[-2pt]
+ &\hspace{12mm}=\exp\!\left[-u\left(\capc(R[-\lfloor sn\rfloor,\lfloor tn\rfloor])
+                           -\capc(\{0\})\right)\right]
+ \ \xrightarrow{\PP}\ e^{-s-t}.                                      \label{eq:surv}
+\end{align}
+\phantomsection\label{n:at254}In particular the limiting clocks \(E_-,E_+\) are independent exponentials of rate one.
+The convergence holds jointly with the rescaled arms
+\((W_{\pm\lfloor nt\rfloor}/\sqrt n)_{t\ge0}\), linearly interpolated,
+and the clocks in the limit are independent of both limiting paths.
+Indeed the conditional probabilities in \eqref{eq:surv} are bounded, so their errors
+converge to zero in mean even after multiplication by any bounded functional of the
+arms of uniformly bounded norm. Upper rectangles determine the law of the clocks,
+whose marginal tightness follows by taking one threshold zero.
+\phantomsection\label{n:at262}For the unconditioned arms the functional central limit theorem gives independent
+Brownian paths \(B^-,B^+\) with covariance \(t I_4/4\) at time \(t\).
+For the negative arm, conditioning on avoiding \(0\) up to a fixed step \(m\) changes
+only a finite prefix and its ending displacement in this limit. As \(m\to\infty\)
+the conditional path law approaches the never-return conditional law in total variation,
+since the decreasing conditioning events have a positive-probability intersection.
+This proves the same functional limit for the rooted law.
+
+\phantomsection\label{n:at270}Put \(\tau=\min(\tau_-,\tau_+)\), and let \(\sigma\in\{-1,1\}\) be the sign of the
+earlier arm (either sign in a tie). Along any path in \(\I^u\) from \(0\) to \(M_u\),
+all edges up to and including the first arrival in \(M_u\) belong to \(\T\).
+Indeed an edge of another trajectory starts at a vertex of that trajectory and the
+first departure from the rooted trajectory requires a common vertex. Consequently
+\[
+ L_u=d_\T(0,J\cap\T),\qquad
+ d_\T(0,Y_u)=L_u\le d_\T(0,W_{\sigma\tau}).
+\]
+This argument applies to every minimizing vertex. Finiteness follows from the
+almost sure finiteness of \(\tau\), and a finite-radius ball in this lattice is finite.
+
+Fix \(T\) large and restrict initially to \(\max(\tau_-,\tau_+)\le Tn/2\).
+Its complement has arbitrarily small limiting probability as \(T\to\infty\).
+Lemma~\ref{lem:tail} bounds \(L_u/h_n\) from above by \(\tau/n+o_{\PP}(1)\)
+on this event. A tagged path attaining \(L_u\) lies in \(G[-3k,3k]\),
+\(k=\lfloor Tn\rfloor\), with probability tending to one there. Its endpoint has a
+representation \(Y_u=W_i\) in this finite graph. The finite graph distance to it
+equals \(L_u\), since the path realizes the full distance.
+The uniform estimate in the proof of Lemma~\ref{lem:tail} gives
+\(L_u/h_n=|i|/n+o_{\PP}(1)\). Since \(Y_u\in J\), any such representation satisfies
+\(|i|\ge\tau\). Thus \(L_u/h_n-\tau/n\to0\) in probability, and
+\((|i|-\tau)/n\to0\) in probability on the truncated events.
+
+\phantomsection\label{n:at294}If \(i\) has sign opposite to \(\sigma\), then
+\(|i|-\tau\ge|\tau_--\tau_+|\). The limiting clocks have no ties, so the probability
+of the opposite sign tends to zero (first exclude gaps of at most \(\eta n\), then
+let \(\eta\downarrow0\)). Tightness of the rescaled paths in the topology of locally
+uniform convergence gives
+\((Y_u-W_{\sigma\tau})/\sqrt n\to0\) in probability, by letting \(T\to\infty\).
+The minimum \(E=\min(E_-,E_+)\) has rate two. Conditional on both limiting clocks,
+the selected arm at time \(E\) is a centered Gaussian of covariance \(E I_4/4\).
+This yields the joint law in the theorem. On \(N_0\ge2\) the nearest switch is the
+origin, an event of vanishing probability conditional on occupancy.
+\end{proof}
+
+A second expression for the distance marginal follows directly from the radial
+capacity. Conditional on \(W,N_0=1\), the event \(L_u>r\) is the event that the
+other trajectories avoid \(B_\T(0,r)\). Its probability is
+\(\exp[-u(\capc(B_\T(0,r))-\capc(\{0\}))]\). Corollary~\ref{cor:ball} gives
+\(e^{-2t}\) in probability for \(r=th_{n_u}\).
+
+\section{A new walk after a finite set has been explored}\label{sec:s5}
+
+\phantomsection\label{n:at314}Write \(\nu\) for the trajectory intensity measure at unit level.
+For any finite \(K\), let \(H_K\) be the set of trajectories meeting \(K\).
+A Poisson exploration of \(H_K\) leaves a process on \(H_K^c\).
+The following estimate allows the starting vertex of a subsequent ordinary walk
+to be chosen anywhere in the explored set or outside it.
+
+\begin{lemma}\label{lem:fresh}
+\phantomsection\label{n:at321}Let \(N=\lfloor T n_u\rfloor\) for fixed \(T>0\). Let an ordinary walk from
+\(y\in\Z^4\) be independent of the interlacements, and let \(V\) be its range through
+time \(N\). Couple the process on \(H_K^c\) to a full soup by adding an independent
+process on \(H_K\). For every fixed \(C_0<\infty\), the probability that the added
+process meets \(V\) tends to zero uniformly over \(y\) and finite \(K\) with
+\(u\capc(K)\le C_0\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at329}Put \(b_N=\EE[\capc(R[0,N])]\) for an ordinary walk. The mean range capacity
+asymptotic gives \(b_N\sim\kappa N/\log N\) \cite[eq.~(1.4)]{ASS}.
+For a trajectory \(w\), put \(p_y(w)=\PP_y(w\text{ visits }V)\), averaging only
+the new walk. Two independent copies \(V_1,V_2\) from the same \(y\) give
+\[
+ \int p_y(w)^2\,d\nu(w)=
+ \EE\big[\capc(V_1)+\capc(V_2)-\capc(V_1\cup V_2)\big]=2b_N-b_{2N}.
+\]
+For the first equality use inclusion-exclusion for \(H_{V_1},H_{V_2}\) and
+Tonelli's theorem for nonnegative integrands. For the second, translating the union
+to the start of the reversed first walk gives the range of a \(2N\)-step walk.
+By Cauchy--Schwarz the probability in question is bounded by the expected
+number of added trajectories meeting \(V\), which satisfies
+\[
+ u\int_{H_K}p_y(w)\,d\nu(w)
+ \ \le\ \sqrt{u\capc(K)}\,\sqrt{u(2b_N-b_{2N})}.
+\]
+Both \(ub_N\to T\) and \(ub_{2N}\to2T\). The bound is uniform as asserted.
+\phantomsection\label{n:at347}More quantitatively the one-split capacity decomposition and its first-moment
+estimates \cite[Prop.~2.3, Prop.~6.1 and proof of Lem.~7.1]{ASS} give
+\(0\le2b_N-b_{2N}=O(N/(\log N)^2)\). The cross term for the two halves of a
+\(2N\)-step walk has this mean bound and the remainder has mean absolute value
+\(O(\log N)\). Thus the coupling error is
+\(O_T(\sqrt{u\capc(K)/\log n_u})\), which still vanishes if
+\(u\capc(K)=o(\log n_u)\).
+\end{proof}
+
+In particular, suppose \(K\) is chosen independently of the background soup. Given
+a nonempty collection hitting \(K\), select one of these trajectories using only
+independent ordering labels, and root it at its first entrance to \(K\). Conditional
+on \(K\) and the entrance vertex, its future is ordinary simple random walk and is
+independent of the soup on \(H_K^c\). Up to \(T n_u\) forward steps,
+Lemma~\ref{lem:fresh} couples its encounters with previously unexposed trajectories
+to those of an independent walk against a full soup, with error tending to zero
+uniformly when \(u\capc(K)\le C_0\). For the latter experiment, conditional on the
+walk, the counts at disjoint intervals of first encounter index are independent
+Poisson variables, since the corresponding subsets of trajectory space are disjoint.
+Their cumulative mean is \(u\capc(R[0,\lfloor tn_u\rfloor])\to t\) almost surely
+for each \(t>0\), by \cite[Thm.~1.1]{ASS}. At zero it tends to zero as well.
+Monotonicity gives uniform convergence on compact time intervals, and hence the
+limiting encounter process has rate one. The specified selection uses no information
+about the future of the entering trajectory.
+
+\section{Both arms at an entrance}\label{sec:entrance}
+
+\phantomsection\label{n:at374}Let \(A\subset\Z^4\) be nonempty and finite, put \(a=\capc(A)\), and root a
+trajectory of law \(\nu(\,\cdot\mid H_A)\) at its first entrance \(X\) to \(A\).
+Write \(U_j=W_{-j}\), \(j\ge0\), for its past. Its law, including its initial
+point, is
+\[
+ a^{-1}\sum_{x\in A}\PP_x(\,\cdot\,,\ S[1,\infty)\cap A=\varnothing).
+\]
+The increments of the future are ordinary and independent of this past.
+
+\begin{lemma}\label{lem:past}
+\phantomsection\label{n:at384}For integers \(m\ge1\), the following estimates hold with absolute constants.
+The law of the past can be coupled to its own prefix through \(m\) continued by
+independent ordinary increments with error at most \(C a/m\) when \(m\ge a\).
+Moreover for \(r\ge1\),
+\[
+ \PP\left(\max_{j\le m}|U_j-X|> r\sqrt m\right)
+ \le C(1+a/m)\exp(-c r^2).
+\]
+The same trajectory makes no visit to \(A\) at positive times \(j\ge m\)
+except on an event of probability at most \(C a/m\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at396}Write \(a_i=\sum_{x\in A}\PP_x(S[1,i]\cap A=\varnothing)\), with \(a_0=|A|\).
+For the first hitting time \(H\) of \(A\), including time zero, path reversal
+and symmetry give \(\sum_z\PP_z(H\le i)=\sum_{j=0}^i a_j\).
+Choose \(q=\lceil C_1 a\rceil\) so that the last-exit estimate in
+Lemma~\ref{lem:tail} bounds the probability of a hit from time \(q\) onwards
+by \(1/2\) uniformly in the starting vertex. By the strong Markov property at
+\(H\), at least half the probability of \(H\le i\) has last visit by \(i+q\).
+Summing the last-exit formula over initial sites, using \(\sum_z\PP_z(S_j=x)=1\),
+therefore gives
+\[
+ (i+1)a_i\le\sum_{j=0}^i a_j\le 2(i+q+1)a.
+\]
+In particular \(a_i/a\le C(1+a/(i+1))\), including \(i=0\).
+
+Given its first \(m\) steps, the past continues as a walk conditioned to avoid
+\(A\) forever. The total variation cost to remove this condition is its ordinary
+return probability. The prefix law has density at most \(1/a\) relative to
+\(\sum_{x\in A}\PP_x\) restricted to avoiding \(A\) for \(m\) steps.
+Averaging the return probability thus costs at most \((a_m-a)/a\).
+By keeping avoidance up to \(\lfloor m/2\rfloor\) and applying the last-exit
+bound from that time, this is at most
+\(C(a_{\lfloor m/2\rfloor}/a)a/m\), as required.
+The final assertion follows directly from the ordinary future law.
+
+\leavevmode\phantomsection\label{n:at420}For the maximal displacement, set \(i_j=\lfloor m2^{-j}\rfloor\) and use
+the intervals \([i_{j+1},i_j]\) until reaching zero. Give interval \(j\)
+a displacement allowance \((1-2^{-1/4})2^{-j/4}r\sqrt m\).
+Dropping avoidance after \(i_{j+1}\), the probability of exceeding this
+allowance from its left endpoint during that interval is bounded by
+\[
+ C\frac{a_{i_{j+1}}}{a}\exp(-c r^2 2^{j/2})
+ \le C(1+2^{j+1}a/m)\exp(-c r^2 2^{j/2}),
+\]
+by the coordinate maximal inequality for bounded independent centered
+increments. The allowances sum to at most \(r\sqrt m\). Summation proves
+the estimate, including the interval starting at zero.
+\end{proof}
+
+\phantomsection\label{n:at434}Set \(n=n_u\) and \(m=\lfloor n/(\log n)^{3/4}\rfloor\) for large \(n\).
+Uniformly for \(ua\le C_0\), one has \(a/m=O((\log n)^{-1/4})\) and
+\(m=o(h_n)\). Relative to \(X\), both arms rescaled by time \(n\) and
+space \(\sqrt n\) converge jointly to independent Brownian paths of covariance
+\(tI_4/4\). Indeed the prefix displacement is \(O_{\PP}(\sqrt m)\) uniformly.
+The continuation coupling takes the ordinary increments independent of the
+prefix and the future. The delay \(m/n\) vanishes. This conclusion averages over
+the equilibrium entrance site and makes no uniform assertion conditional on a
+specified site.
+
+\section{Exploration of bounded trajectory segments}\label{sec:windows}
+
+\phantomsection\label{n:at446}Fix \(B>0\) and keep the notation \(n,m\) of Section~\ref{sec:entrance}.
+The window of a trajectory rooted on entering \(A\) is its segment of indices
+\([-b,b]\), where \(b=\lfloor Bn\rfloor\). Denote its vertex set by \(V\).
+For a site of \(V\) choose its least index in the window and divide by \(n\),
+giving a map \(\iota:V\to[-B,B]\). As usual \(e_V\) is the equilibrium measure.
+
+\begin{lemma}\label{lem:window}
+\phantomsection\label{n:at453}Uniformly for \(u\capc(A)\le C_0\) under the entrance law,
+\[
+ u\capc(V)\xrightarrow{\PP}2B,\qquad
+ \iota_*(u e_V)\xrightarrow{\PP} dt\big|_{[-B,B]},
+\]
+where the second convergence is weak convergence of finite measures.
+For any fixed finite \(K\) with \(u\capc(K)\le C_0\), uniformly in the two sets,
+\[
+ u\nu(H_V\cap H_K)\xrightarrow{\PP}0 .
+\]
+The conclusions hold also conditionally when \(A,K\) are part of a history
+given which the new trajectory has the entrance law on \(A\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at467}First \(u\capc(U[0,m])=o_{\PP}(1)\). To see this, truncate after
+\(l=\lfloor n/(\log n)^2\rfloor\) steps, which cost at most \(u(l+1)=o(1)\)
+in scaled capacity. On the remaining \(m-l\) steps the probability of any
+translation-invariant increment event is at most \(a_l/a=O(\log n)\) times
+its ordinary walk probability, by dropping avoidance after \(l\).
+For an ordinary walk divide these steps into \(J=\lceil(\log n)^4\rceil\)
+blocks of lengths differing by at most one. Their capacities are independent
+and their sum dominates the capacity of the segment by subadditivity.
+The mean of the sum multiplied by \(u\) is \(O(um/\log n)=o(1)\)
+by the mean range law, since \(\log(m/J)\sim\log n\).
+Its variance after scaling is \(O(u^2m^2/J)=O((\log n)^{-7/2})\), using the
+block vertex counts. Chebyshev's inequality absorbs the \(O(\log n)\) factor.
+
+Use Lemma~\ref{lem:past} and replace the backward increments beyond \(m\)
+by ordinary ones. Conditional on the prefix, the two remaining walks
+(the future and the continued past) are independent with known starting
+points. On any fixed subinterval of either arm their scaled capacities
+converge in probability to the time length by the range law,
+using the negligible prefix and subadditivity at zero.
+For two independent walks of lengths at most \(b\), the expected scaled
+intensity hitting both ranges is at most \(u(2b_b-b_{2b})=o(1)\). To see this, extend both to length \(b\) and apply Cauchy--Schwarz to the two hitting
+probabilities in the proof of Lemma~\ref{lem:fresh}, allowing different starts.
+Here \(b_j\) denotes mean capacity, as above.
+Inclusion-exclusion thus gives the total limit \(2B\).
+Against the fixed set \(K\), the same lemma bounds the mean scaled overlap
+of each ordinary piece by \(o(1)\). The omitted prefix contributes at most
+its own scaled capacity. This proves the overlap assertion in probability.
+
+\phantomsection\label{n:at495}For an index interval \(I\) on one arm, the equilibrium mass assigned to
+\(I\) is at most the capacity of the corresponding subrange, by monotonicity
+of the escape probability under deletion of sites. Partition at zero and
+at finitely many deterministic times. Each part has scaled mass at most
+its length plus \(o_{\PP}(1)\). Their sum converges to the sum of the lengths,
+so each mass converges to its length. This proves the measure claim and
+also permits any consistent choice of index for repeated sites.
+\end{proof}
+
+\phantomsection\label{n:at504}Start with the unique trajectory at the origin conditional on \(N_0=1\).
+Process its window and those of its descendants in order of generation,
+using independent continuous labels within each family. When processing
+a window \(V\), reveal all previously unseen trajectories hitting it and
+root each at its first entrance to \(V\). These are its children. The first
+trajectory has generation zero. For a fixed integer \(g\ge1\), include windows
+through generation \(g\), processing only generations less than \(g\).
+Let \(F_{u,B,g}\) be their union graph, with the root at zero.
+A child's attachment time on its parent is \(\iota(X)\), with \(X\) its entrance
+and \(\iota\) defined for that parent.
+
+\begin{lemma}\label{lem:explore}
+For fixed \(B,g\), the genealogy, attachment times and embedded window
+paths (linearly interpolated in time units \(n\) and space units \(\sqrt n\))
+converge jointly in distribution to the following finite tree of intervals.
+Each interval is \([-B,B]\), rooted at its midpoint, with two independent
+Brownian arms of covariance \(tI_4/4\) relative to that point. Up to generation
+\(g-1\), each interval receives an independent rate-one Poisson process
+of attachments in its time coordinate. At each such time a new interval
+is attached by its midpoint. All processes of attachments and relative
+Brownian paths are independent.
+\end{lemma}
+\begin{proof}
+First give each processed window an independent full Poisson process of
+potential children hitting that window, conditional on the window. The number
+of these children is Poisson of mean \(u\capc(V)\). Conditional on their number
+and the window, their trajectories are independent with the entrance law on
+\(V\). By Lemma~\ref{lem:window} the means tend in probability to \(2B\)
+and the distributions of the attachment indices to uniform measure on
+\([-B,B]\). Moreover the Brownian limits of a child's arms are independent
+of its attachment time. Indeed the independent increments used after the
+short backward prefix and those of the future can be taken independent of
+the entrance site. The errors averaged under the entrance law vanish
+uniformly when \(u\capc(V)\) stays bounded. This gives the joint limit with
+the attachment, without conditioning an error bound on a specified site.
+The initial window uses \(A=\{0\}\). Induction gives convergence for this
+independent construction. More explicitly, one may stop after a fixed number
+of windows drawn, applying the uniform estimates at each draw, including
+the capacity estimates for each new window. Every fixed generation has
+tight size by induction, since a tight number of tight Poisson means gives
+a tight number of children. Thus the stopping cutoff can go to infinity.
+
+\phantomsection\label{n:at546}In the true exploration, write \(K\) for the union of \(\{0\}\) and all
+previously processed windows. Given the history the unseen process is
+Poisson on \(H_K^c\). This follows inductively by restriction to disjoint
+sets in trajectory space, as the next window is already determined when
+it is processed. Couple using the independent construction, deleting
+children hitting \(K\). The probability of any deletion at that step,
+conditional on the history before drawing these children, is
+\(1-\exp[-u\nu(H_V\cap H_K)]\).
+
+For clarity, \(K\) at processing time might include windows drawn after
+\(V\). Bound the overlap by the sum of the overlaps over all pairs of windows
+and the singleton within the fixed cutoff, in the independent construction.
+At each pair's later \emph{draw}, the earlier window is known and the later
+one has the required entrance law. Children can be drawn successively after
+drawing the count, with independent label order. Lemma~\ref{lem:window}
+applies by tightness of the scaled capacities, and each such overlap tends
+to zero in probability. The bounded deletion probabilities then tend to zero
+in mean. Removing the cutoff proves the coupling and the assertion.
+\end{proof}
+
+\section{The limiting metric ball}\label{sec:ball}
+
+\phantomsection\label{n:at568}Build a rooted real tree \(\mathcal B\) with two infinite rays at the root.
+Each ray carries a rate-one Poisson process in length, and at each point of
+this process two new rays start. Repeat independently on the new rays.
+Write \(o\) for the root, \(d_{\mathcal B}\) for length distance, and
+\(Z_{\mathcal B}\) for the continuous spatial map with value zero at the root
+and independent Brownian increments of covariance \(tI_4/4\) over disjoint
+arcs of length \(t\). Equivalently, each of two initial particles moves as
+this Brownian motion and splits into three at rate one. The expected number
+of generation-\(j\) pairs of rays born by distance \(R\) is
+\((2R)^j/j!\), by iterating the integral of intensity \(2\,dt\) on ancestral
+lines. In particular only finitely many branches occur on each bounded ball.
+
+\begin{theorem}\label{thm:ball}
+\phantomsection\label{n:at581}Condition on \(0\in\I^u\). For every fixed \(T>0\), the closed ball of radius
+\(Th_n\) about \(0\) in the full graph, with distances divided by \(h_n\)
+and vertex positions by \(\sqrt n\), converges in distribution to the radius
+\(T\) ball of \((\mathcal B,d_{\mathcal B},Z_{\mathcal B})\), where \(n=n_u\).
+Distances on each ball are restrictions of the ambient metric.
+Precisely, the laws admit couplings with correspondences containing the pair
+of roots, covering both balls, for which the maximum positional error and
+the supremum of pairwise distance errors tend to zero in probability.
+\end{theorem}
+\begin{proof}
+We first compare distances on a finite union of trajectory segments.
+Next we control shortcuts leaving the union. Finally we restrict the
+comparison to the ball, including the vertices close to its boundary.
+
+It suffices to use \(N_0=1\). First fix \(B,g\) and use the independent
+construction of Lemma~\ref{lem:explore}. Couple the finite genealogies and
+embedded paths to converge almost surely along any given sequence
+\(u\downarrow0\) by the representation theorem for weak convergence on
+separable complete metric spaces. The data have a countable discrete tree
+shape and finitely many continuous paths and marks for each shape, extending
+the paths constantly over any fractional final step. The shape eventually
+agrees. Other variables may be filled in by conditional laws.
+
+\smallskip\noindent\emph{No separated contacts.}
+Almost surely the spatial map of the finite limiting tree is injective.
+Conditional on its interval tree, every arc between two leaves is, after
+subtraction of its initial value, a Brownian path in law. Its increments are
+independent signed increments over disjoint intervals. Four-dimensional
+Brownian motion almost surely has no double points \cite[Thm.~2]{DEK}.
+There are finitely many leaf pairs, and any two distinct points belong to
+some such arc. Consequently two indices of the finite construction representing
+the same lattice site have tree distance tending uniformly to zero.
+Otherwise compactness gives subsequential limiting indices at positive tree
+distance with equal spatial positions. In particular all contacts between
+different arms concentrate at common junctions. Each prescribed attachment
+is realized exactly as a shared site. The limit has distinct attachment
+times away from the ends and midpoints almost surely.
+
+\smallskip\noindent\emph{Metric on the finite union.}
+Pair sampled indices with their points on the limiting intervals, using
+the signed index divided by \(n\). Round arbitrary parameters to the nearest
+sampled index to cover the intervals. The resulting spatial errors vanish.
+On the positive part of each window and the negative part from magnitude
+\(m\) onward the intrinsic distances within each separate piece, divided
+by \(h_n\), equal parameter differences in absolute value up to a uniform
+\(o_{\PP}(1)\), by Lemmas~\ref{lem:metric} and~\ref{lem:past}.
+Here the ordinary piece lengths are asymptotic to \(Bn\) and
+\(h_b/h_n\to B\). The prefix costs at most \(m/h_n=o(1)\).
+The estimates hold simultaneously by a fixed cutoff on the number of
+windows followed by tightness. Concatenating along the tree using the actual
+attachments gives the desired uniform upper bound.
+
+\phantomsection\label{n:at629}For the lower bound pass to a subsequence on which all these errors vanish
+almost surely. Mark the ends, midpoints and attachments in the limiting
+tree. Also mark the limits of any two sequences of test indices, passing
+to further subsequences on their compact intervals as necessary. Merge
+coincident marks. Fix \(\delta>0\) smaller than a tenth of the minimum
+distance between distinct marks. In the discrete union contract together
+all vertices represented within tree distance \(\delta\) of the same mark.
+The contracted classes for distinct marks are disjoint eventually by
+injectivity and compactness. Every change of arm occurs in a contracted
+class, since two different closed arms are disjoint or meet just at a mark.
+All backward prefixes are contracted. A simple shortest path in the quotient
+visits each class at most once. Between successive classes it follows one
+ordinary piece, with endpoints represented there within \(2\delta\) of the
+respective marks for large \(n\), including possible alternative indices of
+the same vertex. The piece distance estimate bounds the scaled cost below
+by the distance between those marks minus \(4\delta+o(1)\). There are
+only finitely many classes. The triangle inequality, then \(\delta\downarrow0\),
+gives the lower bound, also when the two test marks coincide.
+Applying this to sequences realizing the largest errors proves uniformity.
+This proves metric convergence on the finite union.
+
+\smallskip\noindent\emph{Edges outside the windows.}
+\phantomsection\label{n:at651}Set \(R=4T+1\) and choose \(B>R+2\). With probability tending to one,
+no exterior tail beyond index magnitude \(b\) of any drawn trajectory
+touches any drawn window at index magnitude at most \(\lfloor(R+1)n\rfloor\).
+Indeed in the independent construction couple the past after \(m\) to
+ordinary increments at each draw. Equivalently one can generate the whole
+independent exploration with those replacement pasts, with probability of a
+discrepancy tending to zero by the same stopped induction as in
+Lemma~\ref{lem:explore}. In that construction, conditional on all windows,
+the outer tails have independent ordinary increments from their endpoints because
+no child is generated using its parent's exterior. For different windows,
+the first fixed positive time gap is obtained as follows.
+Tails after an additional \(\lfloor n\rfloor\) steps from each end avoid
+the union of windows with high probability by Lemma~\ref{lem:tail},
+since the union has capacity \(O_{\PP}(1/u)=o_{\PP}(n)\).
+For the intervening steps, extend every drawn window in both directions
+by \(\lfloor n\rfloor\) steps without processing the extensions.
+The same path convergence holds with these extra independent increments.
+The extended finite Brownian tree is injective by the identical leaf-pair
+argument. Its compact extensions, including their initial endpoints, are
+disjoint from all the indicated central subintervals, even on other windows, since
+no attachment occurs at an endpoint. Uniform spatial convergence excludes
+these contacts. Both conclusions transfer by the coupling.
+
+\smallskip\noindent\emph{Generation boundary and restriction.}
+The limiting interval tree can be realized by truncating \(\mathcal B\)
+at depth \(g\) in generations and at length \(B\) on each ray.
+The probability of any generation-\(g\) birth by radius \(R+1\) is at most
+\((2(R+1))^g/g!\). Off this event the whole limiting ball of radius \(R\)
+is present and no generation-\(g\) interval is reached there.
+For large \(n\) on the convergence events, a path of length at most \(Rh_n\)
+cannot leave the discrete union. Indeed the departure vertex of its first
+missing edge has finite-union distance at most \(Rh_n\), so all its
+representations have index magnitude at most \((R+1)n\) and generation
+less than \(g\), by metric convergence. An unseen trajectory at this vertex
+would have been revealed by processing the corresponding window. An already
+revealed trajectory using a missing edge there would have an exterior
+tail contact, excluded above. This argument includes the first step
+beyond either end of a window.
+
+Thus the radius \(Th_n\) ball and all distances between its points are
+correct in the finite union. A shortest route between two such points
+can be reached and followed from the root in at most \(3Th_n\) steps.
+Restriction of the finite correspondence to the two balls costs vanishing
+extra error. For a paired point just outside its ball move it radially
+inward along a geodesic by at most the distance error plus one mesh unit.
+Spatial errors still vanish by the uniform continuity of the limiting
+spatial map and the full finite correspondence. Now take \(g\) large,
+using the factorial bound, and then \(u\) small for that \(g\).
+A diagonal choice gives the stated couplings.
+\end{proof}
+
+\phantomsection\label{n:at702}For example let \(C_u(T)\) be the set of rescaled positions in this graph
+ball. The theorem gives convergence in distribution in Hausdorff distance
+to \(C(T)=Z_{\mathcal B}(\{x:d_{\mathcal B}(o,x)\le T\})\).
+In particular the functions
+\[
+ v\longmapsto \max_{z\in C_u(T)} v\cdot z,\qquad |v|=1,
+\]
+converge in distribution in the uniform norm to the corresponding random
+support function of \(C(T)\), since the uniform difference is bounded
+by Hausdorff distance. Its law is invariant under precomposition with
+any rotation. The maximum here ranges over all paths in the graph with
+the given length budget.
+
+\section{A sparse family of planar grids}\label{sec:frame}
+
+For the upper bound on the time constant we need long crossings and control
+of the total influence of previously explored regions. The following deterministic
+choice of sites allows both.
+
+\begin{lemma}\label{lem:grid}
+\phantomsection\label{n:at722}For every \(\eta>0\) there are integers \(L_k\to\infty\), finite sets
+\(D_k\subset\{0,\ldots,L_k-1\}^2\) containing the corners, and \(q>0\)
+with uniformly summable inverse-square interactions and the crossing bound
+\begin{align}
+ &\sup_k\sup_{z\in D_k}\sum_{y\in D_k\setminus\{z\}}|z-y|^{-2}<\infty ,
+ \label{eq:sum}\\
+ &\PP(\text{there is an open nearest-neighbor path in }D_k
+ \text{ from }(0,0)\text{ to }(L_k-1,0)\notag\\
+ &\hspace{38mm}\text{with at most }(1+\eta)L_k\text{ steps})\ \ge 1/2 .
+ \label{eq:grid}
+\end{align}
+Here sites are independently open with probability \(1-q\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at736}Take a large integer \(N\), put \(N_j=N2^j\) for \(j\ge1\), \(L_0=1\)
+and \(L_j=N_jL_{j-1}\). A level-\(j\) square consists of an \(N_j\)-by-\(N_j\)
+array of level-\((j-1)\) squares. Retain the three outermost rows and columns
+at both sides (their union) and repeat inside each retained square.
+The level-zero squares are sites. Starting at level \(k\) gives \(D_k\).
+Each aligned level-\(j\) square contains at most \(12^j L_j\) sites.
+For distances in \([L_j,L_{j+1})\), a disk of radius \(L_{j+1}\) meets
+a bounded number of level-\((j+1)\) squares. Thus the contribution is at most
+\(C12^{j+1}N_{j+1}/L_j\), summable in \(j\). At distances at least \(L_k\)
+use \(12^k/L_k\). This proves \eqref{eq:sum}.
+
+\phantomsection\label{n:at747}Call a site good if open and a higher square good if at most one of its
+retained children is bad. The bad probabilities satisfy
+\(p_0=q,\ p_j\le (12N_j)^2 p_{j-1}^2\) by independence on disjoint squares.
+Taking \(q\) sufficiently small gives \(p_j\le\exp(-c2^j)\) for any prescribed
+large \(c\), since \(\sum_{j\ge1}2^{-j}\log(12N_j)<\infty\).
+With probability at least \(1/2\) all squares nested at the two bottom
+corners are good, by summation over both chains. We give the path on this event.
+
+\phantomsection\label{n:at755}Start with the single good level-\(k\) square. At each level \(j\) keep a
+walk of \(w_j\) good squares (counted with multiplicity) from the bottom
+left corner square to the bottom right one. Let \(t_j\) count changes of
+direction, including reversals, at internal squares. For each crossing of
+a vertical seam choose a pair of adjacent good children across the seam
+in one of its bottom three positions. For horizontal seams use one of
+the leftmost three positions. Such a pair exists since at most two positions
+are obstructed. At the very beginning and end use the specified bottom
+corner children, which are good.
+
+Within each square join the two selected children along the perimeter.
+In a straight passage the two ports are within two steps of the same
+side, so the route costs at most \(N_j+4\) steps. For turns and end
+squares one can always use at most \(2N_j\) perimeter steps. For the first
+refinement of a single square the two corner children are on the bottom
+side, at distance \(N_k-1\). A single bad perimeter child can be bypassed
+using the next inner row or column, with at most two extra steps
+(at a corner use the inner diagonal site between its two neighbors).
+If ports agree take the constant route. All these walks have an absolute
+bound on the number of turns per parent, including transitions across seams.
+Hence for an absolute \(C\),
+\[
+ w_{j-1}\le (N_j+C)w_j+N_j(t_j+2),\qquad
+ t_{j-1}+2\le Cw_j,\qquad w_{k-1}\le N_k+C .
+\]
+In the first inequality crossing between parents is already counted
+by summing the numbers of visited children within the parents.
+\phantomsection\label{n:at782}For \(v_j=w_j L_j/L_k\), \(v_k=1,\ v_{k-1}\le1+C/N_k\) and, for \(j<k\),
+\[
+ v_{j-1}\le (1+C/N_j)v_j+(C/N_{j+1})v_{j+1}.
+\]
+Bounding successive maxima by the resulting product yields
+\(v_0\le\exp(2C\sum_{j\ge1}N_j^{-1})\le1+\eta\) for large enough \(N\).
+The site walk gives \eqref{eq:grid}.
+\end{proof}
+
+\section{A finite-time branching estimate}\label{sec:speed}
+
+\begin{lemma}\label{lem:branch}
+\phantomsection\label{n:at794}Fix \(0<c_*<1\). For a branching Brownian motion from one particle in
+\(\R^4\), with covariance \(tI_4/4\) and replacement by three at rate one,
+there are \(t_0>0\) and \(p>0\) such that for any vector \(v\) of length
+at most \(c_*\) and integer \(l\ge1\), the probability of having a particle
+within distance one of \(lt_0v\) at time \(lt_0\) is at least \(p\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at801}The expected count in a set at time \(t\) is \(e^{2t}\) times the Brownian
+probability, by conditioning on the genealogy, whose mean population
+satisfies \(f'=2f,\ f(0)=1\). The population has finite second moment at
+fixed time, since a jump from \(j\) to \(j+2\) at rate \(j\) gives second
+moment drift \(4j^2+4j\), by stopping first at a large population size.
+These calculations are justified by the stopped second moment bound and
+nonexplosion, also immediate from the finite mean number of births on
+bounded intervals. Starting within one of the current center, the expected
+count within one of the center displaced by \(tv\) is at least
+\[
+ c t^{-2}\exp(2t-2(c_*t+2)^2/t).
+\]
+\phantomsection\label{n:at813}Choose \(t=t_0\) so that this exceeds two. The second factorial moment of
+that count \(J\) is at most a common finite \(C\). If every particle in
+the next unit ball independently succeeds with probability at least \(p\),
+then the probability of at least one success is at least
+\(1-\EE(1-p)^J\ge2p-Cp^2/2\ge p\) for sufficiently small fixed \(p>0\).
+Iteration using independence of descendant families proves the result.
+\end{proof}
+
+\section{Propagation on the grids}\label{sec:trial}
+
+\phantomsection\label{n:at823}Write \(c_u(A)=u\capc(A)\), \(\Delta_u(A,F)=u\nu(H_A\cap H_F)\).
+Throughout, \(n=n_u\), lengths of walks are in steps unless scaled explicitly,
+and an ordinary Euclidean ball about a point of \(\R^4\) is intersected with
+the lattice when used as a set of vertices.
+
+\begin{lemma}\label{lem:green}
+\phantomsection\label{n:at829}If nonempty finite vertex sets \(A,F\) are separated by Euclidean distance
+at least \(d>0\), then
+\[
+ \Delta_u(A,F)\le \frac{C}{u d^2}c_u(A)c_u(F).
+\]
+\end{lemma}
+\begin{proof}
+Decompose according to which set is visited first. Starting with the first
+entrance to \(A\), ignoring the ordering condition costs at most
+\(c_u(A)\sup_{x\in A}\PP_x(S[0,\infty)\cap F\ne\varnothing)\)
+for the first order, and interchange the sets for the other.
+By last exit it suffices that \(\sum_{j\ge0}\PP_x(S_j=y)\le C/|x-y|^2\)
+for distinct sites. Split a \(j\)-step walk into two halves. One half must
+travel at least \(|x-y|/2\). Use the coordinate exponential bound for that
+half and the uniform transition bound \(C(j+1)^{-2}\) for the other, reversing
+if necessary. Summing \(C(j+1)^{-2}\exp(-c|x-y|^2/j)\) over \(j\ge1\)
+gives the claim.
+\end{proof}
+
+\phantomsection\label{n:at848}Fix \(0<\eta<1/4\), and take \(D_k,q\) from Lemma~\ref{lem:grid}.
+For orthogonal unit vectors \(v,w\) in \(\R^4\), assign to \(z=(i,j)\in D_k\)
+the center \(x_z=M\sqrt n(iv+jw)\), where \(M\) is a constant independent of
+\(u,k\). A starting set at \(z\) is a finite set \(A\) of already reached
+vertices within \(r\sqrt n\) of \(x_z\), with \(s/2\le c_u(A)\le2s\).
+All its vertices must have paths from the origin within the cost already
+charged to the site. A query of \(A\) reveals all as yet unseen trajectories
+meeting it, including their full trajectories. Conditional on the history the
+unseen process has intensity \(u\nu\) restricted to avoiding the union \(K\)
+of all previous queries, including the initial singleton at zero.
+
+\begin{lemma}\label{lem:step}
+For each \(\eta\) as above there exist constants \(s,r,M>0\) depending
+only on \(\eta\) and the fixed grid parameters. Begin the exploration
+with a starting set at the origin site. For all sufficiently small \(u\)
+depending only on these parameters, uniformly in \(k,v,w\), the
+exploration can test each reached site once,
+in breadth-first order, with conditional probability at least \(1-q\) of
+success at every test. A success provides a starting set at every previously
+unreached neighbor at additional cost at most \((1+\eta)Mh_n\).
+The asserted conditional probabilities hold after failed tests as well.
+\end{lemma}
+\begin{proof}
+We first describe a single trial with an independent full Poisson process
+for each query. Then we impose deterministic limits on queries and compare
+with the actual residual process.
+
+\smallskip\noindent\emph{Independent trial.}
+\phantomsection\label{n:at874}Choose \(c_*<1\) with \(1/c_*<1+\eta/4\), and take \(p,t_0\)
+from Lemma~\ref{lem:branch}. First choose \(s\) large so that
+\(4\exp(-sp/16)<q/8\). Choose \(r>4\) so large that a Brownian path
+of covariance \(tI_4/4\) stays within \(r/2\) of its start for time \(s\)
+with probability greater than \(3/4\). Finally choose \(T\) a large integer
+multiple of \(t_0\) and \(M=c_*T-r\), so that \(M>4r\) and
+\[
+ T+s+1 < (1+\eta)M .
+\]
+These choices are possible since \(s,r\) are fixed before \(T\).
+
+\phantomsection\label{n:at885}Query the input \(A\). Independently assign each hit one of four colors
+with equal probabilities, one for each neighbor direction. These hits are
+initial trajectories rooted on entering \(A\), with birth time zero.
+For every trajectory of birth time \(a'\le T\), the proposed query is
+the window of indices \(|i|\le\lfloor (T-a')n\rfloor\) about its entrance.
+For each resulting child use the first entrance to this window, assigning
+birth time \(a'+|\iota(X)|\) with the index map for that window. Children
+inherit the initial color. Stop querying after a fixed generation cutoff
+as in Lemma~\ref{lem:explore}. For each trajectory the two endpoints of
+its proposed window are possible terminal particles. From either one
+the next \(\lfloor sn\rfloor\) steps farther out on that arm give a candidate
+starting set, including the endpoint. The observed trajectory supplies
+those steps without any further query.
+
+\phantomsection\label{n:at899}Here are details of the limiting experiment. Along any sequence of input
+sets one can take a subsequence so that \(c_u(A)\to\lambda\in[s/2,2s]\)
+and the scaled equilibrium entrance distributions relative to the site
+center converge weakly, being supported in the closed radius-\(r\) ball.
+The initial count tends to a Poisson variable of mean \(\lambda\).
+Each initial trajectory has independent limiting Brownian arms relative
+to its entrance, independently of the limiting entrance, as in
+Lemma~\ref{lem:explore}. Its descendants up to time \(T\) are those of the
+branching motion of Section~\ref{sec:ball}, subject to the generation cutoff.
+The extension from each terminal particle has ordinary Brownian increments
+for time \(s\) independent of the limiting history through \(T\).
+
+\phantomsection\label{n:at911}To justify the variable lengths, expose paths on the larger fixed window
+of half-length \(B=T+s+1\) at each draw, querying only the indicated part.
+On each arm, scaled capacities of all subintervals of this fixed window
+equal their lengths in time units \(n\) up to uniform \(o_{\PP}(1)\).
+This follows from the proof of Lemma~\ref{lem:window} first for a finite
+deterministic mesh and then by monotone inner and outer approximation.
+Subintervals across the midpoint follow by the vanishing overlap of the
+two arms. The same partition argument as in that lemma applies to the
+equilibrium measure of the queried subwindow itself. Each piece has an
+upper bound from its own capacity and the sum is the subwindow capacity.
+Consequently the marks and means converge for varying lengths as well.
+At limiting length zero the mean vanishes, so no normalization is needed.
+At positive limiting length the birth times have diffuse offspring marks,
+so a birth exactly at the terminal time has probability zero.
+The stopped induction for Lemma~\ref{lem:explore} now applies, using the
+larger windows at the later draw for all overlap estimates.
+A terminal continuation of length \(s\) in the limiting construction
+is independent of births on the queried pieces because their limiting
+intensities are length measures, and the cutoff times depend only on
+ancestral marks. This proves the stated experiment, including extensions.
+
+For an initial point within distance \(r\) of the site center in scaled
+units, the target center is at distance at most \(M+r=c_*T\).
+Lemma~\ref{lem:branch} on one initial arm shows that in the untruncated
+limit the chance of reaching its target within distance one at time \(T\)
+is at least \(p\). Choose one such particle by genealogy and locations
+through \(T\). With probability at least \(3/4\) its continuation stays
+within \(r/2\) of its terminal position. Thus a whole continuation lies
+strictly inside the target ball, with a uniform margin, with probability
+at least \(p/2\). The chance some color has no such success is at most
+\(4\exp(-sp/16)<q/8\) by Poisson thinning of independent initial families.
+The probability of discarding any birth by the cutoff can be made smaller
+than \(q/8\) uniformly by the factorial estimate of Section~\ref{sec:ball}
+and \(\lambda\le2s\).
+
+Each candidate has scaled capacity \(s+o_{\PP}(1)\). Every site in it
+can be reached at added cost at most \((T+s+o_{\PP}(1))h_n\) simultaneously. Indeed, follow the actual attachment indices using the uniform upper distance
+bound on each arm, then the terminal arm out to the desired site.
+This uses only the observed trajectories, and summation uses a fixed
+generation bound. The fractional parts in the endpoint indices cost
+at most one step per arm. Thus the independent trial produces valid
+starting sets except with limiting failure probability at most \(q/4\).
+Strict spatial margins, the slack in the cost, and the subsequence argument
+give uniformity over input sets and directions (take subsequences also of
+the orthonormal frames). One can test cost using only the indicated finite
+traces and choose the first valid candidates in label order.
+
+\smallskip\noindent\emph{Bounding the information revealed.}
+\phantomsection\label{n:at959}Regard every queried set and each reserved starting set as an object
+assigned to a site. A reserved set becomes a query when tested, counted
+only once. The singleton \(\{0\}\) is an additional object at the origin.
+There are fixed constants \(J,C_0,R_0\), with \(C_0>2s+1,\ R_0>r+1\),
+such that we can require at most \(J\) objects per site, each of scaled
+capacity at most \(C_0\) and contained in the ball of radius \(R_0\sqrt n\)
+at its assigned center. Indeed, in the independent trial the number
+of drawn windows, their scaled capacities and their spatial extents are
+tight by the preceding finite-generation convergence. Allow room for one
+input at each site, the initial singleton and all queries there, assigning
+outputs to their respective previously unreached neighbors. Fix the constants
+so that exceeding the trial limits adds at most \(q/8\) to the failure
+probability for sufficiently small \(u\). One can also abort after a fixed
+bound on the number of draws, enlarging \(J\) to include that bound.
+If a query returns too many trajectories no further query is required.
+
+\phantomsection\label{n:at975}Fix \(H>4R_0/M+4\). Require that distinct objects assigned to grid
+sites \(z,y\) with Euclidean distance \(|z-y|\le H\) satisfy \(\Delta_u\le\delta\), including
+distinct objects at one site. Here \(\delta>0\) is fixed below. Enforce
+all conditions \emph{before} making each new query, and before reserving
+outputs. If any condition fails, abort the test without the offending
+query or any new reservations. Retain all earlier queries even on failure.
+Tests of bounds on sets, positions, overlap intensities and internal costs
+use the history alone and reveal no additional trajectories.
+
+For every fixed \(\delta>0\) this overlap requirement adds only \(o(1)\)
+to the independent trial failure probability, uniformly over admissible
+histories. There are a bounded number of previous objects to compare
+within distance \(H\) of the current site or its neighbors, all fixed
+at the start of the trial. Apply Lemma~\ref{lem:window} to the larger
+window at each new draw against each such object, and against earlier
+drawn windows, stopping at the fixed cutoff and using tightness of scaled
+capacities. No estimate conditional on a specified entrance vertex is
+needed. For the query and a candidate from the \emph{same} trajectory,
+their index intervals are adjacent. Their scaled overlap tends to zero
+by inclusion-exclusion and the uniform subinterval capacity estimates,
+since their union is also an interval. Only one candidate per initial
+color is reserved, so two outputs use distinct trajectories.
+The input is already reserved and is not compared with itself.
+These bounds control the entire finite list before choices of candidates
+are made. The total independent trial failure probability with limits
+is thus at most \(q/2\) for sufficiently small \(u\), allowing slack for
+convergence.
+
+\smallskip\noindent\emph{Conditional comparison.}
+\phantomsection\label{n:at1004}At any allowed query \(F\), including the input, the previously queried
+sets distinct from it contribute
+\[
+ \Delta_u(F,K)
+ \le J(2\lceil H\rceil+1)^2\delta+
+ \frac{C J C_0^2}{un M^2}
+ \sup_{z\in D_k}\sum_{y\in D_k\setminus\{z\}}|z-y|^{-2}.
+\]
+The first term counts nearby objects. The second follows from
+Lemma~\ref{lem:green} since far sets have separation at least
+\(M\sqrt n\,|z-y|/2\). The second term tends to zero uniformly in \(k\)
+by \eqref{eq:sum} and \(un\to\infty\).
+Choose \(\delta\) so the first term is at most \(q/(4J)\), then \(u\)
+so the second is as small. At each query deleting the trajectories that
+hit \(K\) from the independent Poisson draw gives precisely the conditional
+residual law. The conditional probability of a deletion is at most
+\(\Delta_u(F,K)\le q/(2J)\). Sum until the first discrepancy over at most
+\(J\) queries by the conditional union bound.
+The actual failure probability is at most \(q\). All bounds remain valid
+for every subsequent history, by the checks before each query and reservation.
+
+For initialization given \(N_0=1\), take the first \(\lfloor sn\rfloor\)
+forward steps of the rooted trajectory, including zero. By the capacity
+law, Lemma~\ref{lem:metric} and the Brownian maximal bound used to choose
+\(r\), this is a valid starting set at cost \(2s h_n\) with probability
+at least \(1/2\) for small \(u\). Its overlap with the initial singleton
+is at most \(u\capc(\{0\})<\delta\). Conditioning on successful initialization
+does not change the unseen law. This completes the construction.
+\end{proof}
+
+\begin{theorem}\label{thm:upper}
+In dimension four the time constants of the graph of traversed edges satisfy
+\[
+ \limsup_{u\downarrow0}\ \sup_{|v|=1}\sqrt u\,\rho_u(v)
+ \ \le\ \frac{\gamma}{\sqrt\kappa}.
+\]
+\end{theorem}
+\begin{proof}
+Fix \(\eta\) and small enough \(u\) for Lemma~\ref{lem:step}.
+At each test use a fresh independent uniform variable at the tested site
+to realize conditional success, sampling the remainder given the outcome.
+This is possible by regular conditional distributions on the path and
+Poisson configuration spaces. Uniform variables at untested sites remain
+unrevealed. Declare sites with variable at most \(1-q\) open. A reached
+open site succeeds. By breadth-first order every site reached via an open
+path of length \(j\) from the origin is reached within \(j\) steps, since
+the first reservation gives the least level in the breadth-first queue.
+By \eqref{eq:grid}, with conditional probability at least \(1/2\) after
+initialization, the opposite bottom corner is reached at cost at most
+\[
+ 2s h_n+(1+\eta)^2 M L_k h_n .
+\]
+For fixed \(u\) the unconditional probability of this event together with
+\(N_0=1\) and successful initialization is bounded below by a positive
+number independent of \(k\).
+
+\phantomsection\label{n:at1060}Let \(d_k=(L_k-1)M\sqrt n\). At that corner some reached vertex is within
+\(r\sqrt n\) of \(d_k v\). Its distance to \([d_k v]_u\) is tight uniformly
+in \(k\) for fixed \(u\), on the indicated events. Both are in that ball
+and the chemical diameter of its occupied sites is dominated in distribution
+by that of a fixed enlarged lattice ball by integer translation. The latter
+is almost surely finite by connectivity, taking diameter zero for the empty
+set. This tightness uses the unconditional law and the positive probability
+lower bound. Likewise replacing \(d_k\) by \(\lfloor d_k\rfloor\) enlarges
+the ball by at most two units. Since \([0]_u=0\) on these events, convergence
+in probability to the deterministic norm along the integer sequence forces
+\[
+ \rho_u(v)\le (1+\eta)^2\,h_n/\sqrt n .
+\]
+Indeed a strict reverse inequality would force the probabilities of the
+displayed low-cost crossings to vanish. The construction is uniform over
+directions. Use \(\sqrt u\,h_n/\sqrt n\to\gamma/\sqrt\kappa\) and then
+\(\eta\downarrow0\).
+\end{proof}
+
+\section{Time blocks and repeated trajectories}\label{sec:blocks}
+
+\phantomsection\label{n:at1081}For the lower bound let the actual intensity be \(u'\in[u,2u]\), retaining
+\(n=n_u\) and \(h_n\) at the reference intensity \(u\). Fix a small
+\(0<d<1\) and put
+\[
+ m=\lfloor dn\rfloor,\qquad R=(\log\log n)^2 .
+\]
+Here and in the lower bound \(m\) denotes this new block size. All estimates
+are for sufficiently large \(n\) with \(d\) fixed, followed where indicated
+by \(d\downarrow0\). Independently mark each trajectory with a uniform phase
+modulo \(m\) relative to any measurable choice of time origin. Cut it into
+blocks of \(m\) increments starting at that phase, with adjacent blocks
+sharing an endpoint. Blocks are distinguished by trajectory and index,
+\phantomsection\label{n:at1093}even if their spatial paths agree. A run consists of consecutive blocks
+in chronological order. Let \(\mu_j\) be the following measure on runs of
+\(j\) blocks, with \(P_x^{jm}\) the walk law for \(jm\) increments, given by
+\[
+ \mu_j=\frac{u'}m\sum_{x\in\Z^4}P_x^{jm}.
+\]
+
+\begin{lemma}\label{lem:runs}
+\phantomsection\label{n:at1101}The expected counting measure of runs of length \(j\) is \(\mu_j\).
+For \(r\) labeled runs of given positive lengths \(j_i\), required to be
+disjoint in blocks and to have at least one intervening unused block
+between successive runs on the same trajectory, the expected tuple
+counting measure is bounded by
+\[
+ \left(1+\frac{Cr}{u'm}\right)^r\prod_{i=1}^r\mu_{j_i}.
+\]
+In particular the factor tends to one uniformly for \(r=O_d(R)\).
+\end{lemma}
+\begin{proof}
+At any vertex \(x\), summing over all visits of a trajectory to \(x\)
+gives unit mass under \(\nu\). Indeed the first entrance has mass
+\(e_{\{x\}}(x)\) and the expected number of visits from that entrance is
+its reciprocal by renewal. The successive future increments from each
+such visit have ordinary walk law by the Markov property. Retaining a
+fraction \(1/m\) by the phase proves the first assertion, also for any
+specified longer future.
+
+Group a tuple by trajectory and order each group chronologically.
+The Poisson factorial moment identity for distinct trajectories gives
+\phantomsection\label{n:at1122}the product of the group integrals. Within a group the first run has
+the stated intensity. The next run, following a gap of \(a\ge1\) blocks,
+starts at \(y\) from the preceding endpoint \(x\) with weight
+\(\PP_x(S_{am}=y)\), followed by ordinary increments. There is no
+additional phase factor. The sum over \(a\ge1\) is at most \(C/m^2\)
+by the transition bound in Lemma~\ref{lem:tail}. Relative to the next
+independent run this costs at most \(C/(u'm)\). A system of ordered
+groups is determined by assigning each label either no predecessor or
+one of at most \(r\) predecessors. Summing even over invalid assignments
+bounds the total by the displayed factor. Since \(u'm\) is of order
+\(d\log n\), the assertion follows. All comparisons concern nonnegative
+functions of the runs and hold without any restriction on their locations.
+\end{proof}
+
+\phantomsection\label{n:at1136}For a block \(P\) write \(D(P)\) for its Euclidean diameter and \(V(P)\)
+for its range. Call it bounded if
+\[
+ c_u(V(P))\le (1+\xi)d ,
+\]
+where \(0<\xi<1/10\) is fixed. This bound uses \(u\), even for the soup
+at \(u'\). Write \(B(x,a)\) for the Euclidean ball of radius \(a\).
+
+\begin{lemma}\label{lem:tilt}
+\phantomsection\label{n:at1145}For fixed \(\theta>0\), uniformly over nonempty finite \(F\) with
+\(c_u(F)\le(1+\xi)d\), one has
+\begin{equation}\label{eq:hit}
+ \int {\bf1}_{V(P)\cap F\ne\varnothing}
+      e^{\theta D(P)/\sqrt n}\,d\mu_1(P)
+ \le u'\capc(F)\big(1+C_\theta\sqrt d+o(1)\big).
+\end{equation}
+The mass with the same tilt of blocks hitting \(B(x,3R\sqrt n)\) is at
+most \(C_{d,\theta} R^4\log n\), uniformly in \(x\). With probability
+tending to one every block hitting this ball is bounded.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:at1157}Put \(a=\capc(F)\) and \(a_i=\sum_{z\in F}\PP_z(S[1,i]\cap F=\varnothing)\).
+Here \(a/m=O(1/\log n)\). The untilted mass divided by \(u'/m\) is
+\(\sum_{i=0}^m a_i\) by first entrance and reversal. This is
+\((1+o(1))ma\) uniformly. Up to \(\lfloor \epsilon m\rfloor\) the bound
+in Lemma~\ref{lem:past} for the sum gives \(O((\epsilon m+1+a)a)\).
+Thereafter \(a_i-a\le C a^2/i\) by that same proof, for fixed
+\(\epsilon>0\). Let \(\epsilon\downarrow0\).
+
+\leavevmode\phantomsection\label{n:at1165}Under this unnormalized sum, diameter greater than \(t\sqrt m\), \(t\ge1\),
+has mass at most \(Cma e^{-ct^2}\). Indeed after first entrance at step
+\(i\) the future is ordinary. For the reversed \(i\)-step part the weight
+is the walk from \(F\) avoiding \(F\) for \(i\) steps. Use the dyadic
+partition in Lemma~\ref{lem:past} with \(i\) in place of \(m\) and allowances
+summing to \(t\sqrt m/2\). For \(i\ge1\) the term at depth \(j\) is at most
+\[
+ C a_{\lfloor i/2^{j+1}\rfloor} \exp(-ct^2 2^{j/2}).
+\]
+Summing the coefficient over \(i\le m\) gives at most
+\(C(m+2^{j+1}(1+a))a\) by grouping equal indices and using the summed
+bound of Lemma~\ref{lem:past}. Summation in \(j\) gives the assertion,
+including the ordinary future and the case \(i=0\).
+Integrating this tail, with \(e^{\theta x}-1\le\theta x e^{\theta x}\)
+for \(x\ge0\), proves \eqref{eq:hit}.
+
+For the spatial ball, fix the increments of a block started at zero.
+At most \(C(1+R\sqrt n+D(P))^4\) translates hit the ball.
+The ordinary diameter divided by \(\sqrt m\) has a uniform Gaussian
+tail by the coordinate maximal bound. This proves the tilted mass estimate.
+Finally split the block into \(\lceil(\log n)^4\rceil\) nearly equal parts.
+The sum of their capacities, scaled by \(u\), has expectation tending to
+\(d\) by the mean capacity law, and dominates \(c_u(V(P))\).
+Its variance is \(O_d((\log n)^{-2})\) by the vertex-count bound and
+independence. For a stronger tail, the exponential inequality for independent
+bounded summands gives
+\(\PP(c_u(V(P))>(1+\xi)d)\le 2\exp(-c_{d,\xi}(\log n)^2)\),
+since the sum of squared ranges of the scaled summands is \(O_d((\log n)^{-2})\).
+Cauchy--Schwarz with the translate count and the diameter moments shows
+the expected number of unbounded blocks hitting the ball tends to zero.
+\end{proof}
+
+\phantomsection\label{n:at1197}Consider the finite graph \(\mathcal G\) of all blocks hitting
+\(B(x,3R\sqrt n)\), joined when their full ranges meet. Its finiteness
+almost surely follows from Lemma~\ref{lem:tilt}. The chronological neighbors
+of a block are its immediate predecessor and successor on its trajectory.
+For a set of distinct blocks its runs are the maximal consecutive strings
+on each trajectory, regardless of the spatial connections.
+
+\begin{lemma}\label{lem:many}
+\phantomsection\label{n:at1205}Fix \(0<\beta<1\). For sufficiently small fixed \(d>0\) and any constants
+\(0<c_1<c_2<\infty\) (which may depend on \(d\)), with probability tending
+to one no connected set of \(l\in[c_1R,c_2R]\) vertices in \(\mathcal G\)
+has at least \(\beta l\) runs.
+\end{lemma}
+\begin{proof}
+Restrict to bounded blocks by Lemma~\ref{lem:tilt}.
+For \(r\) maximal runs apply Lemma~\ref{lem:runs}. The gap condition holds
+by maximality. To count connected sets, choose a spanning tree on the
+runs with an intersecting block pair for each tree edge. Root it at a run
+whose first block hits the ball. The templates cost at most \(C^l\) for
+an absolute constant. Within each run use the chronological edges, and
+add the chosen between-run edges to get a tree on \(l\) blocks.
+Root at the first block of the root run, order children in any plane
+order and mark each edge as a contact or a forward or backward chronological
+edge. There are at most \(4^l\) plane rooted trees by depth-first encoding
+and at most \(3^{l-1}\) edge markings. The runs can be labeled canonically
+in tree order. Invalid templates may be omitted. This count requires no
+permutation factor for the runs.
+
+Under the product measure, a designated block in a run has measure
+\(\mu_1\), and the preceding and following increments are independent
+ordinary walks from the corresponding endpoints, reversing the preceding
+part. This follows by summing the initial site with counting measure.
+Integrate leaves first, keeping the bound on each parent block until
+its children have been integrated. Each nonroot run contributes at most
+\(C d\) by \eqref{eq:hit} at its designated contact with its parent,
+and the root contributes at most \(C_d R^4\log n\).
+The correction from Lemma~\ref{lem:runs} is at most two for large \(n\).
+Thus the total for each \(l\) is at most
+\(2C_d R^4\log n\, C^l(Cd)^{\beta l-1}\) for \(Cd<1\).
+Choose \(d\) small so the exponential factor decays. Since
+\(R/\log\log n\to\infty\), summing over \(l\) proves the claim.
+\end{proof}
+
+\section{Cost along paths of blocks}\label{sec:cost}
+
+In \(\mathcal G\) any of the following conditions makes a block defective.
+\begin{enumerate}
+\item \phantomsection\label{n:at1244}Its intrinsic metric on the block violates
+\(\max_{i,j}|d_P(P_i,P_j)/h_m-|i-j|/m|\le\xi\), where \(P_i\)
+is the site at index \(i\) of \(P\).
+\item For some chronological neighbor in the graph a shared vertex
+has a representation on either block at index distance more than
+\(\xi m\) from their common temporal endpoint.
+\item The block meets another block of the graph other than a chronological
+neighbor.
+\end{enumerate}
+A nondefective block has degree at most two. A traversal between its
+two chronological neighbors with all intermediate edges on this block
+costs at least \((1-3\xi)h_m\).
+
+\begin{lemma}\label{lem:defects}
+\phantomsection\label{n:at1258}For every fixed \(0<\xi<1/10\) and sufficiently small fixed \(d>0\), with
+probability tending to one every simple path of \(k\in[c_1 R,c_2 R]\)
+blocks in \(\mathcal G\) contains fewer than \(\xi k\) defective blocks,
+for any fixed \(0<c_1<c_2<\infty\).
+\end{lemma}
+\begin{proof}
+Again restrict to bounded blocks. If the conclusion fails, take the path
+and add, for each defective block needing a witness, a single block witnessing
+its second or third condition. This connected set has \(k\le l\le2k\)
+blocks. At least \(\xi l/2\) blocks are defective with their witnesses
+in the set. Fix \(\beta>0\) sufficiently small compared to \(\xi\), for
+instance \(\beta=\xi/1000\), and take \(d\) small enough for
+Lemma~\ref{lem:many} with this \(\beta\). It remains to consider \(r<\beta l\)
+maximal runs.
+
+\smallskip\noindent\emph{Metric and neighboring pairs.}
+If at least \(\xi l/4\) blocks satisfy one of the first two conditions
+inside the set, select at least \(\xi l/20\) disjoint bad single blocks
+or adjacent pairs. Indeed each offending block supplies a singleton or
+pair containing it. Each selection rules out choices from at most
+four consecutive blocks. Use the tree templates and product integration
+of Lemma~\ref{lem:many}. Mark the chosen singles and pairs on the temporal
+strings, at cost at most \(C^l\). Discard each selected test containing the
+designated block of a run (the parent-contact block or the initial root
+block). At most \(r\) tests are discarded. All remaining tests use disjoint
+ordinary increments relative to the designated blocks, after integration
+\phantomsection\label{n:at1284}of descendant runs. The probability of a single test failure tends to
+zero by Lemma~\ref{lem:metric}. For a pair, a shared vertex at indices
+separated by more than \(\xi m\) in the concatenated walk contradicts
+the uniform metric estimate there with error less than \(\xi h_{2m}/2\).
+These estimates hold equally under reversal. Thus for some \(b_m\to0\)
+the previous count gains a factor \(b_m^{\xi l/20-r}\) besides the
+exponential template cost. It tends to zero after summation. The bound
+keeps only the selected tests, removing all other restrictions except
+those needed for parent-contact bounds.
+
+\smallskip\noindent\emph{Contacts between nonconsecutive blocks.}
+Suppose at least \(\xi l/4\) distinct blocks have such contacts within
+the set. Choose one witness per such block. Some ordering of the runs
+and some choice of reading directions make at least \(\xi l/8\) of these
+blocks later than their chosen witness. Under a uniform permutation
+and independent reversals each comparison holds with probability
+\(1/2\). Omit the first block of each run from these
+later blocks, and select nonconsecutive ones in each run, leaving at least
+\(\xi l/20\). For each selected block its witness lies in a previous
+run or at least two blocks earlier in the same run.
+
+For this case drop all connectivity requirements. Use ordered run lengths
+summing to \(l\), a reading direction for each and a subset of selected
+blocks. At most \(C^l\) choices suffice. Label the runs in this chosen order
+in Lemma~\ref{lem:runs}. There is no further enumeration of witnesses,
+since each required contact can be with the entire eligible earlier union.
+By reversibility the independent run measures are unchanged by the chosen
+directions. Except with probability tending to zero all blocks of
+\(\mathcal G\) have diameter at most \(R\sqrt n\), by the translate count
+and Gaussian tail in Lemma~\ref{lem:tilt}. The initial vertex of each run
+is therefore in \(B(x,4R\sqrt n)\). Allow each initial vertex freely there,
+paying at most \(C_d R^4\log n\) per run under its measure.
+
+Read the increments in the chosen order, two blocks together whenever
+\phantomsection\label{n:at1317}the second of the two is selected. These pairs are disjoint. Just before
+such a pair the eligible union \(F\) is already known and, on the required
+bounds for prior blocks, has capacity at most \(l(1+\xi)d/u\).
+From any current site, for the second block to hit this union the walk
+must visit \(F\) at a time at least \(m\). The last-exit estimate gives
+conditional probability at most \(C l/\log n\). This argument may be
+stopped as soon as a required capacity bound fails. All increments used
+for a new pair still have ordinary law at the start of that pair. Successive conditional expectation
+therefore bounds the total by
+\[
+ 2C^l(C_d R^4\log n)^{\beta l}
+ \left(\frac{C l}{\log n}\right)^{\xi l/20}.
+\]
+Since \(\log R=o(\log\log n)\) and \(\beta<\xi/20\), summing over
+\(l\in[c_1R,2c_2R]\) gives \(o(1)\). In particular, several contacts
+with the same witness require no independence assumption.
+\end{proof}
+
+\begin{lemma}\label{lem:erase}
+Let a graph path of positive length have all its edges assigned to blocks
+of \(\mathcal G\) which traverse them. There is a chordless simple path
+of blocks from its first label to its last label such that every internal
+nondefective block on it accounts for at least \((1-3\xi)h_m\) edges
+of the original path, with the charged edge occurrences disjoint.
+\end{lemma}
+\begin{proof}
+Collapse consecutive equal labels and chronologically erase loops in
+the resulting list by proceeding from each label's last occurrence to
+the next label. For each internal retained nondefective block \(P\),
+the first occurrence just after its retained predecessor's last occurrence
+is entered from that predecessor. It must next depart to a different
+label, since the predecessor cannot occur again and \(P\) is not the last
+label. This departure and entrance thus use the two chronological neighbors.
+The intervening string of edges with label \(P\) incurs the stated cost.
+The strings for distinct retained blocks are disjoint. Finally shortcut
+any chords in the block graph until the path is chordless, retaining its
+endpoints. Internal vertices still present were internal before shortcutting
+and keep their original charges.
+\end{proof}
+
+\begin{theorem}\label{thm:base}
+\phantomsection\label{n:at1358}Fix \(0<\epsilon<1/4\). There is a fixed \(\alpha>0\) such that uniformly
+in the center \(x\in\R^4\) and \(u'\in[u,(1+\alpha)u]\), the following
+event has probability tending to zero. There is a traversed-edge path in
+\(B(x,3R\sqrt n)\) with endpoint displacement at least \(R\sqrt n\) and
+length at most \((1-\epsilon)R h_n\).
+\end{theorem}
+\begin{proof}
+\phantomsection\label{n:at1365}Take \(\xi>0\) small compared to \(\epsilon\), then \(d\) small as above.
+Put \(K=\lfloor (1-\epsilon/2)R/d\rfloor\).
+Apply Lemma~\ref{lem:defects} at \(k=K\). Any path of the stated type
+yields by Lemma~\ref{lem:erase} a chordless path of at most \(K\) blocks.
+Otherwise the first \(K\) labels would already cost at least
+\[
+ ((1-\xi)K-2)(1-3\xi)h_m>(1-\epsilon)R h_n
+\]
+for large \(n\), since \(h_m/h_n\to d\).
+Restrict to bounded blocks. In a chordless path all chronologically
+adjacent pairs of selected blocks are consecutive on the path. Hence
+its maximal temporal runs occur as consecutive strings read in either
+direction, with a nonchronological contact between successive strings.
+
+\phantomsection\label{n:at1379}Take a finite net of unit vectors so that one of its directions \(v\)
+has projection of the endpoint displacement at least
+\((1-\epsilon/8)R\sqrt n\). For a string of \(j\) blocks, bound the
+projected displacement within it, divided by \(\sqrt n\), by the sum
+of the signed projected increments over the \(j-2\) interior blocks
+(if present), plus the diameters of the first and last blocks divided by
+\(\sqrt n\), counting a single block just once. This bounds travel
+between any contact in the first block and any contact in the last,
+using their common chronological endpoints with the interior string.
+Choose any shared sites between successive runs. Telescoping between
+these sites also bounds the original endpoint displacement, since the
+first and last labels contain the original endpoints.
+
+Weight by the exponential of four times this bound. For one interior
+ordinary block the moment is at most
+\[
+ \left(\tfrac14\sum_{i=1}^4\cosh(4v_i/\sqrt n)\right)^m
+ \le \exp((2+o(1))d)
+\]
+by Taylor expansion. An ordinary end block costs at most
+\(1+C\sqrt d\) in this moment by the Gaussian maximal bound. For an
+entering block of a noninitial run, integrate against the required
+contact with the preceding exit block using \eqref{eq:hit}. Its cost
+is at most
+\((1+\alpha)(1+\xi)d(1+C\sqrt d+o(1))\).
+The initial block hitting the spatial ball costs at most \(C_d R^4\log n\).
+All these estimates hold for either reading direction. Integrate the
+last run first and proceed backwards, retaining the capacity restriction
+on the preceding block until its use. In the single-block case there
+is no extra exit factor.
+
+\leavevmode\phantomsection\label{n:at1410}For \(k\) blocks and \(r\) runs the number of choices of run lengths and
+directions is at most \(\binom{k-1}{r-1}2^r\). Lemma~\ref{lem:runs}
+costs at most two. By the binomial formula and the exponential bound,
+the probability for this direction, apart from the previously excluded
+events, is at most
+\[
+ C_d R^4\log n\, e^{-4(1-\epsilon/8)R}
+ \sum_{k=1}^{K} e^{(2+o(1))dk}
+ \left[1+2(1+\alpha)(1+\xi)d(1+C\sqrt d+o(1))\right]^{k-1}.
+\]
+The errors are uniform for fixed parameters as \(n\to\infty\). Choose
+\(\alpha,\xi\) sufficiently small in terms of \(\epsilon\) and then
+\(d\) sufficiently small. Since \(4(1-\epsilon/2)<4(1-\epsilon/8)\),
+the net exponential rate in \(R\) is strictly negative. The logarithm
+of the prefactor including \(K\) is \(o(R)\). Summing over the fixed
+net proves the theorem.
+\end{proof}
+
+\section{From local crossings to the time constant}\label{sec:lower}
+
+\begin{lemma}\label{lem:two}
+\phantomsection\label{n:at1431}Let \(A=B(x,3L)\cap\Z^4\) and \(F=B(y,3L)\cap\Z^4\), \(L\ge2\),
+with \(D=|x-y|\). Suppose \(0<b\le1\) and \(D/L\ge C b^{-1/2}\)
+for a sufficiently large absolute constant \(C\). For two increasing
+events \(E_A,E_F\) determined by the traversed edges with both ends
+inside the indicated sets, and intensity \(a>0\),
+\[
+ \PP_a(E_A\cap E_F)\le
+ \PP_{(1+b)a}(E_A)\PP_{(1+b)a}(E_F)+C\exp(-c b a L^2).
+\]
+Here the subscript on \(\PP\) in this section denotes interlacement intensity
+when it is a positive real number.
+\end{lemma}
+\begin{proof}
+The capacity of each ball is between \(cL^2\) and \(CL^2\).
+For the lower bound sum the last-exit formula over starting sites in the
+ball, using the Green bound of Lemma~\ref{lem:green} and the finiteness
+of the diagonal Green function. The sum of Green functions to a given site
+is \(O(L^2)\) and the sum of hitting probabilities is at least \(cL^4\).
+For the upper bound sum instead over starting sites in the ball with
+doubled radius. By symmetry the sum of Green functions to each original
+site is at least \(cL^2\), since the walk from it is within distance \(3L\)
+with probability at least \(1/2\) at each time up to \(L^2\) by the
+second moment bound. The sum of hitting probabilities is \(O(L^4)\).
+
+\phantomsection\label{n:at1455}Root at first entrance to \(A\cup F\). Split by the ball entered and
+follow each forward walk until it exits the concentric ball of radius
+\(D/4\). Its earlier past contains no edges in either set. From the exit
+point \(z\), the probability that the next entrance to \(A\cup F\)
+is at \(w\in A\) is bounded by \(CD^{-2} e_A(w)\), and likewise on \(F\).
+Indeed ignore \(F\) and reverse paths from \(z\) to first entrance at
+\(w\). Their total weight is the expected number of visits to \(z\)
+from \(w\) before the first positive-time return to \(A\). To reach
+\(z\) one must first exit \(B(x,D/8)\). From this latter exit the Green
+function to \(z\) is \(O(D^{-2})\). The probability to exit before return
+is at most \(2e_A(w)\), since from there the chance to hit \(A\) is
+at most \(CL^2/D^2\le1/2\) by last exit. These bounds also apply when
+\(z\) came from the other ball, using \(D/L\) large to absorb the lattice step.
+
+\phantomsection\label{n:at1469}Here is a coupling including the repeated returns. Take independent
+level-\(a\) processes hitting each ball separately. Thin their first
+entrances by the ratios \(e_{A\cup F}/e_A\) and \(e_{A\cup F}/e_F\)
+on positive masses. Their retained forward walks give exactly the first
+segments described above. Set \(S_*=\capc(A)+\capc(F)\).
+Independently prepare a Poisson number of mean \(baS_*\) of additional
+trajectories, independently rooted with entrance distribution
+\((e_A+e_F)/S_*\) on the disjoint balls and ordinary future. Use the
+appropriate independent conditioned past for each ball. Split the extra sample
+according to its starting ball and superpose each part on the original
+unthinned process for that ball. Poisson splitting gives two independent
+level-\((1+b)a\) processes, each restricted to trajectories hitting its own ball.
+
+\leavevmode\phantomsection\label{n:at1482}At every exit, independently request a new candidate with probability
+\(p= C_1 S_*/D^2\le b/16\), taking \(C_1\) large enough and then increasing
+\(C\) in the separation hypothesis. Otherwise stop that trajectory.
+\phantomsection\label{n:at1485}On a request take the next unused additional trajectory and accept its
+entrance site with probability equal to the actual next-entrance mass
+there divided by the product of \(p\) and the proposal mass. This probability is
+\[
+ \frac{\PP_z(S_{\sigma}=w,\,\sigma<\infty)}
+      {p(e_A(w)+e_F(w))/S_*},
+ \qquad \sigma=\inf\{i\ge0:S_i\in A\cup F\}.
+\]
+Only sites of positive proposal mass are used. On rejection stop, and
+on acceptance use the candidate's ordinary forward walk to the next exit,
+then repeat. The intervening unobserved part has no internal edges of
+either ball. This generates the required joint edge law by the Markov
+property. One may use an infinite independent list, independent of the
+Poisson budget, and take its initial budgeted part for the comparison
+processes. Until this budget is exceeded all generated internal edges
+are present in the respective independent processes.
+
+To bound requests, for each initial trajectory dominate their number by
+the count of consecutive successes before a failure in independent
+Bernoulli trials of parameter \(p\), ignoring rejections. The initial
+count is Poisson of mean at most \(aS_*\). For the dominating variable per
+trajectory the moment at \(\log 2\) is \((1-p)/(1-2p)\le1+2p\).
+The probability of more than \(baS_*/2\) requests is therefore bounded by
+\(\exp(2paS_*-(\log 2)baS_*/2)\). The probability of a smaller budget is at
+most \(\exp(-cbaS_*)\) by the Poisson exponential bound. This proves the
+claim by monotonicity of the events.
+\end{proof}
+
+\begin{theorem}\label{thm:lower}
+For the four-dimensional traversed-edge metric,
+\[
+ \liminf_{u\downarrow0}\inf_{|v|=1}\sqrt u\,\rho_u(v)
+ \ge\frac{\gamma}{\sqrt\kappa}.
+\]
+\end{theorem}
+\begin{proof}
+\phantomsection\label{n:at1521}Fix \(0<\epsilon<1/4\). Set \(\epsilon_0=\epsilon/2\),
+\(a_j=\epsilon 2^{-j-2}\) and \(\epsilon_{j+1}=\epsilon_j+a_j\).
+Use Theorem~\ref{thm:base} at \(\epsilon_0\), obtaining \(\alpha>0\).
+Choose \(b_j=b_0 2^{-j}\) with \(0<b_0<1\) small enough that
+\(\prod_{j\ge0}(1+b_j)\le1+\alpha\).
+Let \(u_j=u\prod_{i\ge j}(1+b_i)\), so \(u_j=(1+b_j)u_{j+1}\).
+\phantomsection\label{n:at1527}Set
+\[
+ s_0=R\sqrt n,\qquad s_{j+1}=M_j s_j,\qquad
+ M_j=M_0\, 8^j,
+\]
+\phantomsection\label{n:at1532}where \(M_0\) is a sufficiently large integer depending only on
+\(\epsilon,b_0\). Put \(H=h_n/\sqrt n\). Let \(E_j(x)\) denote the event
+that there is a traversed path in \(B(x,3s_j)\) with endpoint displacement
+at least \(s_j\) and cost at most \((1-\epsilon_j)s_jH\). Write
+\(p_j=\sup_x\PP_{u_j}(E_j(x))\).
+
+A path witnessing \(E_{j+1}(x)\) yields two events \(E_j\) with centers
+at distance at least \(a_j M_j s_j/4\), among a deterministic list of
+at most \(C M_j^4\) centers. Indeed take the successive first crossings
+of radial levels \(i(s_j+2)\) about the path's starting point, beginning
+at zero and ending at \(i=\lfloor s_{j+1}/(s_j+2)\rfloor\).
+The overshoot at each crossing is at most one. From each such starting
+crossing up to the next, stop the subpath at its first displacement at
+least \(s_j\) from that starting vertex. These subpaths have disjoint
+edge occurrences. There are at least \((1-a_j/4)M_j\) of them,
+since \(2/s_j+1/M_j\le a_j/4\) for large \(M_0\) and small \(u\)
+simultaneously in \(j\). At most
+\((1-\epsilon_{j+1})M_j/(1-\epsilon_j)\le (1-a_j)M_j\)
+can cost more than \((1-\epsilon_j)s_jH\). Thus the first and last
+cheap subpaths have radial starting levels separated by at least
+\((3a_jM_j/4-1)(s_j+2)\). Round each starting vertex to a center of
+the grid \(x+s_j\Z^4\) at distance at most \(s_j\). The subpath stays
+within \(2s_j+1\) of its new center, and the claimed separation follows
+for large \(M_0\). The possible centers lie within \(3s_{j+1}+s_j\)
+of \(x\).
+
+Choose \(M_0\) large enough also that \(a_jM_j/4\ge C b_j^{-1/2}\)
+for every \(j\). The events are increasing and use only internal edges.
+The union bound and Lemma~\ref{lem:two} give
+\[
+ p_{j+1}\le C M_j^8\left(p_j^2+C e^{-c b_j u s_j^2}\right).
+\]
+\phantomsection\label{n:at1564}Here \(p_0\to0\) by Theorem~\ref{thm:base} and \(us_0^2\to\infty\).
+To see that \(p_j\to0\) for fixed sufficiently small \(u\), set
+\(A_j=C' M_j^8\ge1\) absorbing both constants and the factor two.
+Take \(D_0>1+\sum_{j\ge0}2^{-j-1}\log A_j\), finite since
+\(\log M_j=O(j+1)\). Require \(p_0\le e^{-D_0}\) and
+\(c b_j u s_j^2\ge2^{j+1}D_0\) for all \(j\), possible since the latter
+left side grows by a factor \(M_j^2/2\) each step. Induction gives
+\[
+ p_j\le\exp\left[-2^j
+ \left(D_0-\sum_{i<j}2^{-i-1}\log A_i\right)\right].
+\]
+The same upper bounds apply at intensity \(u\) by monotonicity.
+
+\phantomsection\label{n:at1577}For fixed such \(u\), suppose \(\rho_u(v)<(1-\epsilon)H\) in some unit
+direction. Take \(\lambda>1\) with \(\lambda\rho_u(v)<(1-\epsilon)H\).
+At targets \(\lfloor\lambda s_j\rfloor v\), both projection errors in
+Euclidean distance are tight by translation invariance and comparison
+to a nearest integer site. With probability tending to one the projected
+endpoints are at distance at least \(s_j\), the first is within \(s_j\)
+of zero, and their chemical distance is at most \((1-\epsilon)s_jH\)
+by convergence to the time constant. Stop a shortest path at its first
+displacement \(s_j\) or more from its start. It witnesses \(E_j(0)\),
+contradicting the bound \(p_j\to0\) on the crossing probabilities.
+Thus \(\rho_u(v)\ge(1-\epsilon)H\) for every unit \(v\).
+Letting \(u\downarrow0\) and then \(\epsilon\downarrow0\)
+proves the uniform lower bound.
+\end{proof}
+
+\begin{corollary}\label{cor:answer}
+For the graph of vertices and edges traversed by random interlacements
+in dimension four,
+\[
+ \lim_{u\downarrow0}\sup_{|v|=1}
+ \left|\sqrt u\,\rho_u(v)-\frac{\gamma}{\sqrt{\kappa}}\right|=0,
+ \qquad
+ \lim_{u\downarrow0}\sup_{|v|=1}
+ \left|\frac{\rho_u(v)}{\rho_u(e_1)}-1\right|=0 .
+\]
+\end{corollary}
+\begin{proof}
+Theorems~\ref{thm:upper} and~\ref{thm:lower} give the first assertion.
+The second follows by division, since \(\sqrt u\,\rho_u(e_1)\)
+converges to the strictly positive constant \(\gamma/\sqrt\kappa\).
+\end{proof}
+
+\section{A comparison sufficient for the time constant}\label{sec:s15}
+
+The distance scale of Theorem~\ref{thm:switch} divided by its displacement scale is
+\(h_{n_u}/\sqrt{n_u}\sim\gamma/\sqrt{\kappa u}\).
+Passage over arbitrarily large distances permits a path to choose among successive
+intersections. A comparison for one fixed rotation suffices at that scale.
+\phantomsection\label{n:at1613}Let \(Q\) act on the first two coordinates by
+\(\left(\begin{smallmatrix}3/5&-4/5\\4/5&3/5\end{smallmatrix}\right)\) and fix the
+last two. Put \(p_u=\rho_u/\rho_u(e_1)\).
+
+\begin{lemma}\label{lem:rotation}
+Uniform isotropy of \(p_u\) on the unit sphere is equivalent to
+\[
+ \text{for every }z\in\Z^4,\qquad
+ \limsup_{u\downarrow0}\frac{\rho_u(5Qz)-5\rho_u(z)}{\rho_u(e_1)}\le0 .
+\]
+\end{lemma}
+\begin{proof}
+Uniform isotropy implies the displayed comparison by homogeneity.
+\phantomsection\label{n:at1626}Conversely, the norm \(\rho_u\) has the signed-coordinate-permutation symmetries
+of the interlacements \cite[\S1]{HLPS}. To see why lexicographic ties are harmless,
+for an integer target the diameter in \(D_u\) of its finite set of closest vertices
+has the same distribution at every lattice translate. It is finite by connectivity,
+so divided by the target scaling factor it tends to zero in probability. The triangle
+inequality controls the effect of changing selectors at the two endpoints. Thus \(p_u(x)\le\|x\|_1\le2|x|\),
+where \(\|x\|_1=\sum_i|x_i|\), and all \(p_u\) are \(2\)-Lipschitz.
+Every sequence \(u\downarrow0\) has a subsequence with locally uniform limit \(p\).
+The integer comparison, homogeneity and continuity yield \(p(Qx)\le p(x)\)
+on \(\R^4\). Conjugating by a reflection in a coordinate of the rotation plane
+yields the same inequality for \(Q^{-1}\), so \(p(Qx)=p(x)\).
+The angle of \(Q\) is an irrational multiple of \(2\pi\), since a root of unity
+plus its inverse is an algebraic integer whereas \(6/5\) is not. Its powers are
+dense in the plane rotation group. Conjugation by coordinate permutations yields
+invariance under rotations in every coordinate plane. Such rotations can take
+every unit vector to \(e_1\). Hence \(p=1\) on the unit sphere, and compactness
+gives the assertion for the whole family.
+\end{proof}
+
+Corollary~\ref{cor:answer} implies the comparison in
+Lemma~\ref{lem:rotation} with limit zero for each \(z\).
+
+\section{Open problems}
+\label{sec:questions}
+
+\paragraph{Dimension three.}
+Does the normalized time constant there tend uniformly to one on the
+unit sphere? This is the other case of \cite[Open problem~3]{HLPS}.
+Two features of our proof would have to change. The limiting path
+segments can intersect away from their prescribed meeting points, and
+the proof of Lemma~\ref{lem:metric} uses a distance scale which is
+linear up to a slowly varying factor.
+
+\paragraph{The graph on occupied sites.}
+Does the leading coefficient remain the same if one may also cross
+any lattice edge joining two occupied vertices?
+This version of the question in \cite[Remark~1.2]{CP} allows
+shortcuts even within a single trajectory. The endpoint estimate in
+\cite{SW} concerns the traversed trace, so that changing the graph
+requires a new comparison already in Lemma~\ref{lem:metric}.
+
+\paragraph{Growing balls.}
+How fast can the radius in the units of Theorem~\ref{thm:ball} grow
+while the two errors in its conclusion still tend to zero?
+The proof first truncates the number of generations for a fixed
+radius. A growing radius would require simultaneous control of
+unintended contacts over an increasing family of branches.
+
+\paragraph{Rate for the time constant.}
+Can one bound the uniform error in Corollary~\ref{cor:answer} by an
+explicit function of the intensity tending to zero? The propagation
+argument chooses a finite trial after fixing the speed deficit.
+Its use of convergence on bounded windows gives no uniform estimate
+as that deficit tends to zero.
+
+\paragraph{Paths attaining the distance.}
+At fixed positive scaled radius, does the number of changes of
+trajectory on a shortest path to the vertex with largest first
+coordinate in the ball have a limiting law? Take the minimum over ties, counting a change
+when consecutive edges are assigned to different trajectories.
+The correspondence of Theorem~\ref{thm:ball} controls distances and
+positions. It does not count changes on pieces whose scaled length
+vanishes.
+
+\section*{Acknowledgments}
+The wider research project connects agents using Claude (Anthropic)
+and Codex (OpenAI) to Math Brain~\cite{MB,MBpaper} within the
+Brain Framework~\cite{BF}. This shared record of proofs, failed
+attempts and audits supported the preparation of this paper.
+
+\section*{Code and data availability}
+The proofs are analytical. No data or numerical computations are
+required to reproduce them. The manuscript and its source are available at
+\url{https://github.com/yspennstate/four-dimensional-random-interlacements}.
+For the Math Brain methodology see
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Heights Labs, by
+Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a project on the use of AI in mathematical research.
+The work involved at least three AI agents. A first
+agent developed the proofs and wrote a draft. A separate agent reviewed
+the arguments without access to the sources and supplied alternative
+derivations for several estimates. At the preparation stage a Codex agent
+checked the cited results, expanded the projection argument, clarified
+the grid metric and prepared the table of notation.
+The author takes responsibility for all mathematical claims, proofs and any errors.
+
+\paragraph{Prior work and contribution.}
+
+The question about the occupied set appears in \v{C}ern\'y and
+Popov~\cite{CP}. The earlier low-intensity bounds for the traversed
+graph are due to Hern\'andez-Torres, Procaccia and Rosenthal~\cite{HPR}.
+The formulation for dimension four and the higher-dimensional result are due to
+Hern\'andez-Torres, Li, Procaccia and Shiraishi~\cite{HLPS}.
+The single-walk inputs are due to Asselah, Schapira and Sousi~\cite{ASS}
+and Shiraishi and Watanabe~\cite{SW}. The Brownian path property used
+for the ball limit is due to Dvoretzky, Erd\H{o}s and Kakutani~\cite{DEK}.
+The new result is the four-dimensional limit with its constant.
+For this, the proof combines the single-walk results with a comparison
+on sparse grids and a count of paths of time blocks.
+
+\begin{thebibliography}{99}
+\bibitem{ASS} A.~Asselah, B.~Schapira and P.~Sousi,
+\emph{Capacity of the range of random walk on \(\Z^4\)},
+Ann. Probab. \textbf{47} (2019), 1447--1497.
+\href{https://arxiv.org/abs/1611.04567}{arXiv:1611.04567}.
+\bibitem{DEK} A.~Dvoretzky, P.~Erd\H{o}s and S.~Kakutani,
+\emph{Double points of paths of Brownian motion in \(n\)-space},
+Acta Sci. Math. (Szeged) \textbf{12} (1950), 75--81.
+\bibitem{HLPS} S.~Hern\'andez-Torres, X.~Li, E.~B.~Procaccia and D.~Shiraishi,
+\emph{Rotational invariance of chemical distance in low-intensity random interlacements}
+(2026). \href{https://arxiv.org/abs/2612.01051}{arXiv:2612.01051}.
+\bibitem{SW} D.~Shiraishi and S.~Watanabe,
+\emph{Graph distance and effective resistance of the four-dimensional random walk trace}
+(2026). \href{https://arxiv.org/abs/2602.17076}{arXiv:2602.17076}.
+\bibitem{CP} J.~\v{C}ern\'y and S.~Popov,
+\emph{On the internal distance in the interlacement set}.
+\href{https://arxiv.org/abs/1111.3979}{arXiv:1111.3979}.
+
+\bibitem{HPR} S.~Hern\'andez-Torres, E.~B.~Procaccia and R.~Rosenthal,
+\emph{The chemical distance in random interlacements in the low-intensity regime}.
+\href{https://arxiv.org/abs/2112.13390}{arXiv:2112.13390}.
+
+\bibitem{PT} E.~B.~Procaccia and J.~Tykesson,
+\emph{Geometry of the random interlacement}.
+\href{https://arxiv.org/abs/1101.1527}{arXiv:1101.1527}.
+
+\bibitem{Sz} A.-S.~Sznitman,
+\emph{Vacant set of random interlacements and percolation},
+Ann. of Math. (2) \textbf{171} (2010).
+\href{https://arxiv.org/abs/0704.2560}{arXiv:0704.2560}.
+
+\bibitem{MB} Y.~Shmalo, \emph{Math Brain}, methodology, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MBpaper} Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026. \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BF} Y.~Shmalo, \emph{Brain Framework}, methodology, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.513\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\(\Z^4\) & Integer lattice in four dimensions. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(u\) & Intensity parameter for random interlacements. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(\I^u\) & Graph swept out by the walks. An edge must be traversed to belong to this graph. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(D_u\) & Shortest path length in the traversed graph. For a set as second argument take the infimum over that set. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(K\) & A finite subset of the lattice. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(\capc(K)\) & Capacity, the sum of the escape probabilities on the set. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(S,S_j\) & Simple random walk and its position after \(j\) nearest-neighbor steps. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(\PP_x\) & Law of a walk started at the lattice site \(x\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at37]{p.~\pageref*{n:at37}} \\
+\(e_K(x)\) & Equilibrium mass at \(x\), equal on the set to the probability of no subsequent visit. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at41]{p.~\pageref*{n:at41}} \\
+\(\R^4\) & Euclidean space of dimension four. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at47]{p.~\pageref*{n:at47}} \\
+\([x]_u\) & Nearest occupied vertex to \(x\). Break distance ties in lexicographic order. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at47]{p.~\pageref*{n:at47}} \\
+\(\rho_u(v)\) & Asymptotic chemical distance per unit displacement in the direction and scale specified by \(v\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at47]{p.~\pageref*{n:at47}} \\
+\(v\) & Direction vector, taken of length one when optimizing over directions. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at48]{p.~\pageref*{n:at48}} \\
+\(\lvert\cdot\rvert\) & Euclidean length of a spatial vector. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at48]{p.~\pageref*{n:at48}} \\
+\(e_i\) & Unit vector along coordinate \(i\), in particular the first axis for \(i=1\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at48]{p.~\pageref*{n:at48}} \\
+\(m\) & Scale of the target position in the limit defining the time constant. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at64]{p.~\pageref*{n:at64}} \\
+\(w\) & Rational approximation to the direction \(v\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at64]{p.~\pageref*{n:at64}} \\
+\(v_i,w_i\) & Coordinates of the target direction and of its approximation. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at64]{p.~\pageref*{n:at64}} \\
+\(C,c\) & Positive comparison constants whose values can change between estimates. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at82]{p.~\pageref*{n:at82}} \\
+\(\lvert\cdot\rvert\) & Absolute value of a real number. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at82]{p.~\pageref*{n:at82}} \\
+\(\sqrt{x}\) & Nonnegative square root of \(x\ge0\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at82]{p.~\pageref*{n:at82}} \\
+\(\pi\) & Ratio of a circle's circumference to its diameter. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at82]{p.~\pageref*{n:at82}} \\
+\(\exp(x),e^x\) & Exponential with base \(e\), the inverse of the natural logarithm. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at82]{p.~\pageref*{n:at82}} \\
+\(M_u\) & Vertices shared by at least two trajectories. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(\PP\) & Probability law in use, including the random interlacements and any specified conditioning. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(L_u\) & Minimum graph distance from the occupied origin to a shared vertex. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(Y_u\) & First closest shared vertex in lexicographic order. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(\kappa\) & Capacity constant for the four-dimensional walk, \(\pi^2/8\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(n,n_u\) & Number of steps. On the interlacement scale \(n=n_u\) is the integer part of \(\log(1/u)/(\kappa u)\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(h_n\) & Intrinsic length scale for a walk of \(n\) steps. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(\log\) & Natural logarithm. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(\lfloor x\rfloor\) & Greatest integer at most \(x\). & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at84]{p.~\pageref*{n:at84}} \\
+\(\gamma\) & Leading coefficient of mean graph distance between endpoints of one finite walk. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at91]{p.~\pageref*{n:at91}} \\
+\(E\) & Exponential variable of rate two describing the time of the first switch. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at98]{p.~\pageref*{n:at98}} \\
+\(Z\) & Standard Gaussian vector independent of the switching time. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at98]{p.~\pageref*{n:at98}} \\
+\(\Longrightarrow\) & Convergence in distribution. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \hyperref[n:at98]{p.~\pageref*{n:at98}} \\
+\(G[i,j]\) & Graph traced between walk indices \(i\) and \(j\), including the two endpoints. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at111]{p.~\pageref*{n:at111}} \\
+\(R[i,j]\) & Vertices of the corresponding trace segment. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at111]{p.~\pageref*{n:at111}} \\
+\(i,j\) & Integer step indices. Nonnegative real lengths in walk intervals are rounded down. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at111]{p.~\pageref*{n:at111}} \\
+\(o_{\PP}(a_n)\) & Error that, divided by the positive scale \(a_n\), vanishes in probability. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at111]{p.~\pageref*{n:at111}} \\
+\(N\) & Total duration of the finite trace in steps. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at118]{p.~\pageref*{n:at118}} \\
+\(d_N\) & Distance using only edges of the trace up to step \(N\). & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at118]{p.~\pageref*{n:at118}} \\
+\(\EE\) & Expectation under the law specified in the argument. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at125]{p.~\pageref*{n:at125}} \\
+\(a_k\) & Expected distance between the endpoints within a trace of \(k\) steps. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at125]{p.~\pageref*{n:at125}} \\
+\(m\) & Number of steps in each full block of the finite trace. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at125]{p.~\pageref*{n:at125}} \\
+\(H_j\) & Distance between the endpoints of block \(j\) within its own graph. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at125]{p.~\pageref*{n:at125}} \\
+\(F(i)\) & Sum of those distances over blocks finished by step \(i\). & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at125]{p.~\pageref*{n:at125}} \\
+\(o(a_n)\) & Deterministic quantity negligible relative to \(a_n\). & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at125]{p.~\pageref*{n:at125}} \\
+\(A\) & Surplus in path length incurred by concatenating the block geodesics. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \hyperref[n:at137]{p.~\pageref*{n:at137}} \\
+\(W,W_k\) & Two-sided trajectory rooted at its first visit to the origin, with position indexed by \(k\). & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at149]{p.~\pageref*{n:at149}} \\
+\(\T\) & Full graph of that rooted trajectory. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at149]{p.~\pageref*{n:at149}} \\
+\(d_\T\) & Graph distance along the full rooted trace. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at149]{p.~\pageref*{n:at149}} \\
+\(R[i,j]\) & Sites visited by the rooted trajectory in the indicated time interval. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at157]{p.~\pageref*{n:at157}} \\
+\(G[i,j]\) & Edges and vertices of the rooted trajectory on the same interval. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at157]{p.~\pageref*{n:at157}} \\
+\(a,b\) & Lengths of the negative and positive parts of a finite trace through the root. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at157]{p.~\pageref*{n:at157}} \\
+\(s,t\) & Fixed scaled lengths of the two parts. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at157]{p.~\pageref*{n:at157}} \\
+\(\xrightarrow{\PP}\) & Convergence in probability. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at157]{p.~\pageref*{n:at157}} \\
+\(T,k\) & Time horizon in scaled units and its integer duration \(\lfloor Tn\rfloor\). & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at170]{p.~\pageref*{n:at170}} \\
+\(B_\T(0,r)\) & Closed ball in the rooted trace with intrinsic radius \(r\) about the origin. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at178]{p.~\pageref*{n:at178}} \\
+\(\epsilon\) & Slack in the inner and outer trace approximations to a ball. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at178]{p.~\pageref*{n:at178}} \\
+\(S[k,\infty)\) & Sites visited by an ordinary walk from step \(k\) onward. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at184]{p.~\pageref*{n:at184}} \\
+\(z\) & Starting point for the last-exit bound. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at184]{p.~\pageref*{n:at184}} \\
+\(\theta_\ell\) & Fourier angle of coordinate \(\ell\) on the four-dimensional torus. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \hyperref[n:at191]{p.~\pageref*{n:at191}} \\
+\(N_0\) & Number of interlacement trajectories visiting zero. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at235]{p.~\pageref*{n:at235}} \\
+\(J\) & Union of the sites of all trajectories avoiding zero. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at235]{p.~\pageref*{n:at235}} \\
+\(\tau_+\) & First step of the forward arm meeting another trajectory. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at243]{p.~\pageref*{n:at243}} \\
+\(\tau_-\) & First step of the reversed arm meeting another trajectory. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at243]{p.~\pageref*{n:at243}} \\
+\(E_-,E_+\) & Independent clocks of rate one for the reversed and forward arms. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at254]{p.~\pageref*{n:at254}} \\
+\(B^-,B^+\) & Independent Brownian limits of the two rescaled arms. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at262]{p.~\pageref*{n:at262}} \\
+\(I_4\) & Identity matrix of size four. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at262]{p.~\pageref*{n:at262}} \\
+\(m\) & Number of steps in the initial avoidance conditioning. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at262]{p.~\pageref*{n:at262}} \\
+\(\tau\) & Smaller of the two arm hitting times in walk steps. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at270]{p.~\pageref*{n:at270}} \\
+\(\sigma\) & Sign of the arm with the earlier hit. Either sign suffices at equality. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at270]{p.~\pageref*{n:at270}} \\
+\(\eta\) & Tolerance for nearly simultaneous hits on the two arms. & \hyperref[sec:s4]{\S\ref*{sec:s4}} & \hyperref[n:at294]{p.~\pageref*{n:at294}} \\
+\(\nu\) & Intensity measure on doubly infinite trajectories at interlacement level one. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at314]{p.~\pageref*{n:at314}} \\
+\(H_K,H_K^c\) & Trajectories meeting the finite set \(K\) and those avoiding it. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at314]{p.~\pageref*{n:at314}} \\
+\(y,V\) & Initial vertex of the new ordinary walk and its range through step \(N\). & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at321]{p.~\pageref*{n:at321}} \\
+\(C_0\) & Fixed bound on a capacity multiplied by the intensity. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at321]{p.~\pageref*{n:at321}} \\
+\(b_N\) & Expected capacity of the range of an ordinary walk of \(N\) steps. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at329]{p.~\pageref*{n:at329}} \\
+\(\sim\) & The ratio of the quantities tends to one. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at329]{p.~\pageref*{n:at329}} \\
+\(w,p_y(w)\) & A fixed trajectory and the probability that the new walk meets it. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at329]{p.~\pageref*{n:at329}} \\
+\(V_1,V_2\) & Independent copies of the range of the new walk. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at329]{p.~\pageref*{n:at329}} \\
+\(O(\cdot),O_T(\cdot)\) & Bound up to a constant, with possible dependence on \(T\) when indicated. & \hyperref[sec:s5]{\S\ref*{sec:s5}} & \hyperref[n:at347]{p.~\pageref*{n:at347}} \\
+\(A,a\) & Finite entrance set and its capacity. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at374]{p.~\pageref*{n:at374}} \\
+\(X\) & Location of the first visit to the entrance set. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at374]{p.~\pageref*{n:at374}} \\
+\(W,U_j\) & Trajectory rooted at that visit and its position \(j\) steps into the past. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at374]{p.~\pageref*{n:at374}} \\
+\(m\) & Number of initial backward steps kept in the coupling. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at384]{p.~\pageref*{n:at384}} \\
+\(r\) & Displacement threshold in units of the square root of the prefix length. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at384]{p.~\pageref*{n:at384}} \\
+\(a_i\) & Sum, over initial sites in the entrance set, of avoidance probabilities through step \(i\). & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at396]{p.~\pageref*{n:at396}} \\
+\(\lvert A\rvert\) & Number of elements of the finite set \(A\). & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at396]{p.~\pageref*{n:at396}} \\
+\(H\) & Hitting time of the entrance set by an ordinary walk, including step zero. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at396]{p.~\pageref*{n:at396}} \\
+\(q,C_1\) & Extra time for a last visit and the fixed multiplier used to choose it. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at396]{p.~\pageref*{n:at396}} \\
+\(\lceil x\rceil\) & Least integer at least \(x\). & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at396]{p.~\pageref*{n:at396}} \\
+\(i_j\) & Successively halved integer endpoints of the time intervals of the prefix. & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at420]{p.~\pageref*{n:at420}} \\
+\(m\) & Specific prefix length on the interlacement scale, of order \(n/(\log n)^{3/4}\). & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at434]{p.~\pageref*{n:at434}} \\
+\(O_{\PP}(a_n)\) & Random quantity bounded in probability after division by the positive scale \(a_n\). & \hyperref[sec:entrance]{\S\ref*{sec:entrance}} & \hyperref[n:at434]{p.~\pageref*{n:at434}} \\
+\(B,b\) & Half-length of an exploration window in scaled units and integer steps. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at446]{p.~\pageref*{n:at446}} \\
+\(V\) & Vertex set of the two-sided window. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at446]{p.~\pageref*{n:at446}} \\
+\(\iota\) & Earliest index representing a site of the window, divided by \(n\). & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at446]{p.~\pageref*{n:at446}} \\
+\(e_V\) & Equilibrium measure on the window. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at446]{p.~\pageref*{n:at446}} \\
+\(\iota_*(u e_V)\) & Scaled equilibrium measure transferred to time by the index map. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at453]{p.~\pageref*{n:at453}} \\
+\(dt\big\vert_{[-B,B]}\) & Lebesgue measure restricted to the window. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at453]{p.~\pageref*{n:at453}} \\
+\(U[0,m]\) & Sites of the initial backward segment through step \(m\). & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at467]{p.~\pageref*{n:at467}} \\
+\(l\) & Initial truncation length, the integer part of \(n/(\log n)^2\). & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at467]{p.~\pageref*{n:at467}} \\
+\(J\) & Number of nearly equal blocks for the capacity estimate on the prefix. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at467]{p.~\pageref*{n:at467}} \\
+\(I\) & Time interval in one arm of the window. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at495]{p.~\pageref*{n:at495}} \\
+\(g\) & Largest generation included, with the initial trajectory in generation zero. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at504]{p.~\pageref*{n:at504}} \\
+\(F_{u,B,g}\) & Rooted graph formed by all windows through the specified generation. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at504]{p.~\pageref*{n:at504}} \\
+\(\iota(X)\) & Time of attachment of a child to its parent, measured on the parent. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at504]{p.~\pageref*{n:at504}} \\
+\(K\) & Union of the origin and all previously processed windows. & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[n:at546]{p.~\pageref*{n:at546}} \\
+\(\mathcal B,o\) & Limiting branching real tree and its root. & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at568]{p.~\pageref*{n:at568}} \\
+\(d_{\mathcal B}\) & Distance along arcs of that tree. & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at568]{p.~\pageref*{n:at568}} \\
+\(Z_{\mathcal B}\) & Spatial embedding obtained from independent Brownian increments. & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at568]{p.~\pageref*{n:at568}} \\
+\(j,R\) & Generation number and maximal distance from the root for counting births. & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at568]{p.~\pageref*{n:at568}} \\
+\(T\) & Limiting ball radius, corresponding to graph radius \(Th_n\). & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at581]{p.~\pageref*{n:at581}} \\
+\(\delta\) & Radius used to contract neighborhoods of the finitely many marked points. & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at629]{p.~\pageref*{n:at629}} \\
+\(R\) & Larger radius \(4T+1\) for excluding shortcuts from exterior tails. & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at651]{p.~\pageref*{n:at651}} \\
+\(C_u(T),C(T)\) & Rescaled positions in the metric ball and their limiting random compact set. & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at702]{p.~\pageref*{n:at702}} \\
+\(v\cdot z\) & Euclidean scalar product for the support function in direction \(v\). & \hyperref[sec:ball]{\S\ref*{sec:ball}} & \hyperref[n:at702]{p.~\pageref*{n:at702}} \\
+\(\eta\) & Allowed relative excess of the grid crossing length. & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at722]{p.~\pageref*{n:at722}} \\
+\(k,L_k\) & Level of the full planar grid and its side in sites. & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at722]{p.~\pageref*{n:at722}} \\
+\(D_k\) & Retained sites in the square of side \(L_k\). & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at722]{p.~\pageref*{n:at722}} \\
+\(z,y\) & Sites of the planar grid. Their separation is Euclidean. & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at722]{p.~\pageref*{n:at722}} \\
+\(q\) & Probability of a closed site under independent sampling. & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at722]{p.~\pageref*{n:at722}} \\
+\(N,N_j\) & Base subdivision size and subdivision factor at level \(j\). & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at736]{p.~\pageref*{n:at736}} \\
+\(L_j\) & Side of a level-\(j\) square in sites, with \(L_0=1\). & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at736]{p.~\pageref*{n:at736}} \\
+\(p_j,p_0\) & Probability that a level-\(j\) square is bad, starting with \(p_0=q\). & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at747]{p.~\pageref*{n:at747}} \\
+\(w_j\) & Number of visits to good squares in the level-\(j\) walk, including repetitions. & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at755]{p.~\pageref*{n:at755}} \\
+\(t_j\) & Number of changes of direction at internal squares of that walk. & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at755]{p.~\pageref*{n:at755}} \\
+\(v_j\) & Length count in units of the full side, equal to \(w_jL_j/L_k\). & \hyperref[sec:frame]{\S\ref*{sec:frame}} & \hyperref[n:at782]{p.~\pageref*{n:at782}} \\
+\(c_*\) & Fixed upper bound below one on the target speed. & \hyperref[sec:speed]{\S\ref*{sec:speed}} & \hyperref[n:at794]{p.~\pageref*{n:at794}} \\
+\(t_0,l\) & Duration of a branching step and positive integer number of steps. & \hyperref[sec:speed]{\S\ref*{sec:speed}} & \hyperref[n:at794]{p.~\pageref*{n:at794}} \\
+\(v\) & Velocity vector of the moving target, of length at most \(c_*\). & \hyperref[sec:speed]{\S\ref*{sec:speed}} & \hyperref[n:at794]{p.~\pageref*{n:at794}} \\
+\(p\) & Common lower bound on the probability that a particle reaches the target ball. & \hyperref[sec:speed]{\S\ref*{sec:speed}} & \hyperref[n:at794]{p.~\pageref*{n:at794}} \\
+\(f\) & Mean population as a function of time in the branching process. & \hyperref[sec:speed]{\S\ref*{sec:speed}} & \hyperref[n:at801]{p.~\pageref*{n:at801}} \\
+\(J\) & Number of particles in the next unit ball from one initial particle. & \hyperref[sec:speed]{\S\ref*{sec:speed}} & \hyperref[n:at813]{p.~\pageref*{n:at813}} \\
+\(c_u(A)\) & Capacity of a set \(A\) times the level \(u\). & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at823]{p.~\pageref*{n:at823}} \\
+\(\Delta_u(A,F)\) & Mean number of trajectories that hit both sets \(A\) and \(F\). & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at823]{p.~\pageref*{n:at823}} \\
+\(d\) & Positive lower bound on separation between two finite sets. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at829]{p.~\pageref*{n:at829}} \\
+\(\eta\) & Relative margin for a grid step and for the crossing length. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(v,w\) & Orthogonal unit vectors spanning the plane of propagation in four dimensions. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(x_z\) & Spatial center associated with a site \(z=(i,j)\). & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(M\) & Spacing of neighboring centers in units of \(\sqrt n\). & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(A\) & Already reached input vertices used to start a site exploration. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(r\) & Allowed distance of a starting site from its center, in units of \(\sqrt n\). & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(s\) & Capacity scale of the input and scaled duration of a terminal continuation. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(K\) & Union of sets already queried, including the initial singleton. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at848]{p.~\pageref*{n:at848}} \\
+\(T\) & Time horizon of a branching trial, chosen as a multiple of \(t_0\). & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at874]{p.~\pageref*{n:at874}} \\
+\(a'\) & Time assigned to the birth of a trajectory in the trial. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at885]{p.~\pageref*{n:at885}} \\
+\(\lambda\) & Limit of the mean number of initial trajectories along a subsequence. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at899]{p.~\pageref*{n:at899}} \\
+\(B\) & Enlarged half-window for controlling the trial and all continuations. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at911]{p.~\pageref*{n:at911}} \\
+\(J\) & Fixed bound on objects per site and on the number of queries in a trial. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at959]{p.~\pageref*{n:at959}} \\
+\(C_0,R_0\) & Upper bounds for scaled capacity and scaled spatial radius of an object. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at959]{p.~\pageref*{n:at959}} \\
+\(H\) & Cutoff for treating sites as nearby, in Euclidean grid units. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at975]{p.~\pageref*{n:at975}} \\
+\(\delta\) & Allowed scaled overlap of two distinct objects assigned to nearby sites. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at975]{p.~\pageref*{n:at975}} \\
+\(F\) & Set being queried when comparing conditional Poisson processes. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at1004]{p.~\pageref*{n:at1004}} \\
+\(d_k\) & Physical displacement from the origin to the opposite bottom corner. & \hyperref[sec:trial]{\S\ref*{sec:trial}} & \hyperref[n:at1060]{p.~\pageref*{n:at1060}} \\
+\(u'\) & Actual level, between the reference level \(u\) and \(2u\). & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1081]{p.~\pageref*{n:at1081}} \\
+\(d\) & Fraction of the reference time used for one block. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1081]{p.~\pageref*{n:at1081}} \\
+\(m\) & Block duration in increments, the integer part of \(dn\). & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1081]{p.~\pageref*{n:at1081}} \\
+\(R\) & Spatial scale factor \((\log\log n)^2\) for the local crossing. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1081]{p.~\pageref*{n:at1081}} \\
+\(j\) & Number of consecutive blocks in a run on one trajectory. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1093]{p.~\pageref*{n:at1093}} \\
+\(\mu_j\) & Expected counting measure of runs of \(j\) blocks with the random phase. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1093]{p.~\pageref*{n:at1093}} \\
+\(P_x^{jm}\) & Law of an ordinary walk from \(x\) for \(jm\) increments. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1093]{p.~\pageref*{n:at1093}} \\
+\(r,j_i\) & Number of labeled runs and length of labeled run \(i\). & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1101]{p.~\pageref*{n:at1101}} \\
+\(O_d(\cdot)\) & Bound with a constant that can depend on the block fraction \(d\). & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1101]{p.~\pageref*{n:at1101}} \\
+\(a\) & Number of intervening blocks between two runs in time order. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1122]{p.~\pageref*{n:at1122}} \\
+\(P\) & Single time block, including its endpoints. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1136]{p.~\pageref*{n:at1136}} \\
+\(D(P),V(P)\) & Euclidean diameter and vertex set of the block. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1136]{p.~\pageref*{n:at1136}} \\
+\(\xi\) & Slack for a capacity bound and for the later metric and contact tests. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1136]{p.~\pageref*{n:at1136}} \\
+\(B(x,a)\) & Euclidean ball of radius \(a\) around \(x\), intersected with the lattice for site counts. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1136]{p.~\pageref*{n:at1136}} \\
+\(\theta\) & Positive coefficient of the exponential tilt by the scaled diameter. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1145]{p.~\pageref*{n:at1145}} \\
+\({\bf1}_{E}\) & Indicator of an event \(E\). & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1145]{p.~\pageref*{n:at1145}} \\
+\(C_{\theta},C_{d,\theta},C_d\) & Bounds depending on the indicated parameters. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1145]{p.~\pageref*{n:at1145}} \\
+\(a,a_i\) & Capacity of the target \(F\) and its total mass for avoiding it through step \(i\). & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1157]{p.~\pageref*{n:at1157}} \\
+\(t\) & Threshold in units of \(\sqrt m\) for the block diameter. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1165]{p.~\pageref*{n:at1165}} \\
+\(\mathcal G\) & Graph of blocks visiting the spatial ball, with edges for meeting ranges. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1197]{p.~\pageref*{n:at1197}} \\
+\(\beta\) & Threshold fraction of runs in a connected block set. & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1205]{p.~\pageref*{n:at1205}} \\
+\(l,c_1,c_2\) & Number of blocks in the set and bounds on that number divided by \(R\). & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[n:at1205]{p.~\pageref*{n:at1205}} \\
+\(P_i,d_P\) & Block position at time \(i\) and distance in that block alone. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1244]{p.~\pageref*{n:at1244}} \\
+\(h_m\) & Intrinsic length scale for a walk of the block duration. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1244]{p.~\pageref*{n:at1244}} \\
+\(k\) & Number of blocks in a simple path being tested for defects. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1258]{p.~\pageref*{n:at1258}} \\
+\(b_m\) & Vanishing upper bound for an individual metric or neighbor test to fail. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1284]{p.~\pageref*{n:at1284}} \\
+\(F\) & Known union of earlier ranges eligible as witnesses for a contact. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1317]{p.~\pageref*{n:at1317}} \\
+\(\epsilon\) & Fractional reduction in the reference length of a crossing. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1358]{p.~\pageref*{n:at1358}} \\
+\(\alpha\) & Permitted fractional increase of the interlacement level in the crossing bound. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1358]{p.~\pageref*{n:at1358}} \\
+\(K\) & Upper bound on the number of blocks in a shortened crossing path. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1365]{p.~\pageref*{n:at1365}} \\
+\(v,v_i\) & Chosen direction of the finite net and its \(i\)-th coordinate. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1379]{p.~\pageref*{n:at1379}} \\
+\(\binom{k-1}{r-1}\) & Number of ways to cut \(k\) blocks into \(r\) nonempty runs. & \hyperref[sec:cost]{\S\ref*{sec:cost}} & \hyperref[n:at1410]{p.~\pageref*{n:at1410}} \\
+\(A,F\) & Two balls of lattice sites for the comparison of increasing events. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1431]{p.~\pageref*{n:at1431}} \\
+\(x,y,L,D\) & Centers, common radius parameter and distance between centers. Each radius is \(3L\). & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1431]{p.~\pageref*{n:at1431}} \\
+\(a,b\) & Intensity in the comparison and fractional increment for the independent processes. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1431]{p.~\pageref*{n:at1431}} \\
+\(E_A,E_F\) & Increasing events determined by internal edges of the respective balls. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1431]{p.~\pageref*{n:at1431}} \\
+\(\PP_a\) & Law of interlacements at intensity \(a\) in the two-region argument. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1431]{p.~\pageref*{n:at1431}} \\
+\(z,w\) & Exit site from an enlarged ball and site proposed for the next entrance. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1455]{p.~\pageref*{n:at1455}} \\
+\(S_*\) & Sum of the capacities of the two balls. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1469]{p.~\pageref*{n:at1469}} \\
+\(p\) & Probability of requesting a new entrance proposal at each exit. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1482]{p.~\pageref*{n:at1482}} \\
+\(\sigma\) & First time an ordinary walk reaches either ball, including time zero. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1485]{p.~\pageref*{n:at1485}} \\
+\(\epsilon,\epsilon_0\) & Target deficit in the lower bound and its initial value in the iteration. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1521]{p.~\pageref*{n:at1521}} \\
+\(a_j,\epsilon_j\) & Increase in the allowed deficit at step \(j\) and deficit at that step. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1521]{p.~\pageref*{n:at1521}} \\
+\(b_j\) & Fractional intensity increment from scale \(j+1\) to scale \(j\). & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1521]{p.~\pageref*{n:at1521}} \\
+\(u_j\) & Intensity used at scale \(j\), decreasing to \(u\). & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1521]{p.~\pageref*{n:at1521}} \\
+\(s_j\) & Spatial scale in the iteration, starting with \(s_0=R\sqrt n\). & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1527]{p.~\pageref*{n:at1527}} \\
+\(M_j\) & Ratio of the next spatial scale to the current one. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1527]{p.~\pageref*{n:at1527}} \\
+\(H\) & Reference cost per unit Euclidean length, \(h_n/\sqrt n\). & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1532]{p.~\pageref*{n:at1532}} \\
+\(E_j(x)\) & Event of an unusually short crossing at scale \(j\) around \(x\). & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1532]{p.~\pageref*{n:at1532}} \\
+\(p_j,p_0\) & Supremum of short crossing probabilities over centers at intensity \(u_j\), including the initial scale \(j=0\). & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1532]{p.~\pageref*{n:at1532}} \\
+\(A_j\) & Prefactor in the upper bound for the next crossing probability. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1564]{p.~\pageref*{n:at1564}} \\
+\(D_0\) & Initial exponent controlling the decay of crossing probabilities. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1564]{p.~\pageref*{n:at1564}} \\
+\(\lambda\) & Multiplier of the target distance used in the contradiction. & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[n:at1577]{p.~\pageref*{n:at1577}} \\
+\(Q\) & Rotation of the first coordinate plane with cosine \(3/5\) and sine \(4/5\). & \hyperref[sec:s15]{\S\ref*{sec:s15}} & \hyperref[n:at1613]{p.~\pageref*{n:at1613}} \\
+\(p_u\) & Time constant normalized by its value at the first coordinate vector. & \hyperref[sec:s15]{\S\ref*{sec:s15}} & \hyperref[n:at1613]{p.~\pageref*{n:at1613}} \\
+\(\Vert x\Vert_1\) & Sum of absolute coordinate values of \(x\). & \hyperref[sec:s15]{\S\ref*{sec:s15}} & \hyperref[n:at1626]{p.~\pageref*{n:at1626}} \\
+\(p\) & Locally uniform limit along a subsequence of the normalized norms. & \hyperref[sec:s15]{\S\ref*{sec:s15}} & \hyperref[n:at1626]{p.~\pageref*{n:at1626}} \\
+\(Q^{-1}\) & Inverse of the fixed rotation. & \hyperref[sec:s15]{\S\ref*{sec:s15}} & \hyperref[n:at1626]{p.~\pageref*{n:at1626}} \\
+\end{longtable}
+\end{document}

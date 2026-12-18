@@ -1,0 +1,709 @@
+{
+  "labels": {
+    "n:at1004": [
+      "11",
+      "16",
+      "section*.65"
+    ],
+    "n:at1060": [
+      "11",
+      "17",
+      "section*.66"
+    ],
+    "n:at1081": [
+      "12",
+      "17",
+      "section*.67"
+    ],
+    "n:at1093": [
+      "12",
+      "18",
+      "section*.68"
+    ],
+    "n:at1101": [
+      "15",
+      "18",
+      "section*.69"
+    ],
+    "n:at111": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "n:at1122": [
+      "12",
+      "18",
+      "section*.70"
+    ],
+    "n:at1136": [
+      "12",
+      "18",
+      "section*.71"
+    ],
+    "n:at1145": [
+      "16",
+      "18",
+      "section*.72"
+    ],
+    "n:at1157": [
+      "12",
+      "18",
+      "section*.73"
+    ],
+    "n:at1165": [
+      "12",
+      "19",
+      "section*.74"
+    ],
+    "n:at118": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "n:at1197": [
+      "12",
+      "19",
+      "section*.75"
+    ],
+    "n:at1205": [
+      "17",
+      "19",
+      "section*.76"
+    ],
+    "n:at1244": [
+      "1",
+      "20",
+      "section*.77"
+    ],
+    "n:at125": [
+      "2",
+      "4",
+      "section*.14"
+    ],
+    "n:at1258": [
+      "18",
+      "20",
+      "section*.78"
+    ],
+    "n:at1284": [
+      "13",
+      "20",
+      "section*.79"
+    ],
+    "n:at1317": [
+      "13",
+      "21",
+      "section*.80"
+    ],
+    "n:at1358": [
+      "20",
+      "21",
+      "section*.81"
+    ],
+    "n:at1365": [
+      "13",
+      "21",
+      "section*.82"
+    ],
+    "n:at137": [
+      "2",
+      "4",
+      "section*.15"
+    ],
+    "n:at1379": [
+      "13",
+      "21",
+      "section*.83"
+    ],
+    "n:at1410": [
+      "13",
+      "22",
+      "section*.84"
+    ],
+    "n:at1431": [
+      "21",
+      "22",
+      "section*.85"
+    ],
+    "n:at1455": [
+      "14",
+      "22",
+      "section*.86"
+    ],
+    "n:at1469": [
+      "14",
+      "23",
+      "section*.87"
+    ],
+    "n:at1482": [
+      "14",
+      "23",
+      "section*.88"
+    ],
+    "n:at1485": [
+      "14",
+      "23",
+      "section*.89"
+    ],
+    "n:at149": [
+      "3",
+      "4",
+      "section*.16"
+    ],
+    "n:at1521": [
+      "14",
+      "23",
+      "section*.90"
+    ],
+    "n:at1527": [
+      "14",
+      "23",
+      "section*.91"
+    ],
+    "n:at1532": [
+      "14",
+      "23",
+      "section*.92"
+    ],
+    "n:at1564": [
+      "14",
+      "24",
+      "section*.93"
+    ],
+    "n:at157": [
+      "3",
+      "4",
+      "section*.17"
+    ],
+    "n:at1577": [
+      "14",
+      "24",
+      "section*.94"
+    ],
+    "n:at1613": [
+      "15",
+      "24",
+      "section*.95"
+    ],
+    "n:at1626": [
+      "15",
+      "25",
+      "section*.96"
+    ],
+    "n:at170": [
+      "3",
+      "4",
+      "section*.18"
+    ],
+    "n:at178": [
+      "3",
+      "4",
+      "section*.19"
+    ],
+    "n:at184": [
+      "3",
+      "4",
+      "section*.20"
+    ],
+    "n:at191": [
+      "3",
+      "4",
+      "section*.21"
+    ],
+    "n:at235": [
+      "4",
+      "5",
+      "section*.22"
+    ],
+    "n:at243": [
+      "4",
+      "5",
+      "section*.23"
+    ],
+    "n:at254": [
+      "4",
+      "5",
+      "section*.24"
+    ],
+    "n:at262": [
+      "4",
+      "5",
+      "section*.25"
+    ],
+    "n:at270": [
+      "4",
+      "6",
+      "section*.26"
+    ],
+    "n:at294": [
+      "4",
+      "6",
+      "section*.27"
+    ],
+    "n:at314": [
+      "5",
+      "6",
+      "section*.28"
+    ],
+    "n:at321": [
+      "5",
+      "6",
+      "section*.29"
+    ],
+    "n:at329": [
+      "5",
+      "6",
+      "section*.30"
+    ],
+    "n:at347": [
+      "5",
+      "7",
+      "section*.31"
+    ],
+    "n:at37": [
+      "1",
+      "2",
+      "section*.1"
+    ],
+    "n:at374": [
+      "6",
+      "7",
+      "section*.32"
+    ],
+    "n:at384": [
+      "6",
+      "7",
+      "section*.33"
+    ],
+    "n:at396": [
+      "6",
+      "8",
+      "section*.34"
+    ],
+    "n:at41": [
+      "1",
+      "2",
+      "section*.2"
+    ],
+    "n:at420": [
+      "6",
+      "8",
+      "section*.35"
+    ],
+    "n:at434": [
+      "6",
+      "8",
+      "section*.36"
+    ],
+    "n:at446": [
+      "7",
+      "8",
+      "section*.37"
+    ],
+    "n:at453": [
+      "7",
+      "8",
+      "section*.38"
+    ],
+    "n:at467": [
+      "7",
+      "9",
+      "section*.39"
+    ],
+    "n:at47": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "n:at48": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "n:at495": [
+      "7",
+      "9",
+      "section*.40"
+    ],
+    "n:at504": [
+      "7",
+      "9",
+      "section*.41"
+    ],
+    "n:at546": [
+      "7",
+      "10",
+      "section*.42"
+    ],
+    "n:at568": [
+      "8",
+      "10",
+      "section*.43"
+    ],
+    "n:at581": [
+      "9",
+      "10",
+      "section*.44"
+    ],
+    "n:at629": [
+      "8",
+      "11",
+      "section*.45"
+    ],
+    "n:at64": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "n:at651": [
+      "8",
+      "11",
+      "section*.46"
+    ],
+    "n:at702": [
+      "8",
+      "12",
+      "section*.47"
+    ],
+    "n:at722": [
+      "10",
+      "12",
+      "section*.48"
+    ],
+    "n:at736": [
+      "9",
+      "13",
+      "section*.49"
+    ],
+    "n:at747": [
+      "9",
+      "13",
+      "section*.50"
+    ],
+    "n:at755": [
+      "9",
+      "13",
+      "section*.51"
+    ],
+    "n:at782": [
+      "9",
+      "13",
+      "section*.52"
+    ],
+    "n:at794": [
+      "11",
+      "13",
+      "section*.53"
+    ],
+    "n:at801": [
+      "10",
+      "13",
+      "section*.54"
+    ],
+    "n:at813": [
+      "10",
+      "14",
+      "section*.55"
+    ],
+    "n:at82": [
+      "1",
+      "3",
+      "section*.8"
+    ],
+    "n:at823": [
+      "11",
+      "14",
+      "section*.56"
+    ],
+    "n:at829": [
+      "12",
+      "14",
+      "section*.57"
+    ],
+    "n:at84": [
+      "1",
+      "3",
+      "section*.9"
+    ],
+    "n:at848": [
+      "11",
+      "14",
+      "section*.58"
+    ],
+    "n:at874": [
+      "11",
+      "14",
+      "section*.59"
+    ],
+    "n:at885": [
+      "11",
+      "15",
+      "section*.60"
+    ],
+    "n:at899": [
+      "11",
+      "15",
+      "section*.61"
+    ],
+    "n:at91": [
+      "1",
+      "3",
+      "section*.10"
+    ],
+    "n:at911": [
+      "11",
+      "15",
+      "section*.62"
+    ],
+    "n:at959": [
+      "11",
+      "16",
+      "section*.63"
+    ],
+    "n:at975": [
+      "11",
+      "16",
+      "section*.64"
+    ],
+    "n:at98": [
+      "1",
+      "3",
+      "section*.11"
+    ],
+    "sec:ball": [
+      "8",
+      "10",
+      "section.8"
+    ],
+    "sec:blocks": [
+      "12",
+      "17",
+      "section.12"
+    ],
+    "sec:cost": [
+      "13",
+      "20",
+      "section.13"
+    ],
+    "sec:entrance": [
+      "6",
+      "7",
+      "section.6"
+    ],
+    "sec:frame": [
+      "9",
+      "12",
+      "section.9"
+    ],
+    "sec:lower": [
+      "14",
+      "22",
+      "section.14"
+    ],
+    "sec:s1": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:s15": [
+      "15",
+      "24",
+      "section.15"
+    ],
+    "sec:s2": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:s3": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:s4": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "sec:s5": [
+      "5",
+      "6",
+      "section.5"
+    ],
+    "sec:speed": [
+      "10",
+      "13",
+      "section.10"
+    ],
+    "sec:trial": [
+      "11",
+      "14",
+      "section.11"
+    ],
+    "sec:windows": [
+      "7",
+      "8",
+      "section.7"
+    ]
+  },
+  "pdf": "b935158c93ce9b4e158ada424ce058d501574d4c51daadda7efb701c5d62d83c",
+  "review": {
+    "items": {
+      "70:C^l": {
+        "reason": "A generic positive upper constant raised to the number of selected blocks bounds a combinatorial count.",
+        "row": 19
+      },
+      "70:D^2": {
+        "reason": "The square of the distance parameter in the comparison of the two balls.",
+        "row": 191
+      },
+      "70:D^{-2}": {
+        "reason": "The inverse square of the separation occurs in the uniform hitting bound.",
+        "row": 191
+      },
+      "70:H_A": {
+        "reason": "The set of trajectories hitting K with A substituted for K.",
+        "row": 76
+      },
+      "70:H_V": {
+        "reason": "The set of trajectories hitting the set V.",
+        "row": 76
+      },
+      "70:L^2": {
+        "reason": "The square of the common scale L controls capacity for a ball of radius 3L in dimension four.",
+        "row": 191
+      },
+      "70:L^4": {
+        "reason": "The fourth power of L gives the scale of the volume of a ball of radius 3L.",
+        "row": 191
+      },
+      "70:L_{j+1}": {
+        "reason": "The square side length at the next level of the grid comparison.",
+        "row": 126
+      },
+      "70:M_0": {
+        "reason": "The scale ratio for the first step, obtained by setting j equal to zero.",
+        "row": 204
+      },
+      "70:M_j^8": {
+        "reason": "The eighth power of the scale ratio counts pairs of net points in dimension four.",
+        "row": 204
+      },
+      "70:N_k": {
+        "reason": "The same subdivision factor at level k.",
+        "row": 125
+      },
+      "70:N_{j+1}": {
+        "reason": "The number of subdivisions per side at the next level.",
+        "row": 125
+      },
+      "70:R^4": {
+        "reason": "The fourth power of the cutoff scale enters volume bounds. The Euclidean space with blackboard lettering is distinct in row 10.",
+        "row": 161
+      },
+      "70:S_0": {
+        "reason": "The starting position at index zero of this random walk.",
+        "row": 7
+      },
+      "70:S_N": {
+        "reason": "The endpoint of the same walk at terminal time N.",
+        "row": 7
+      },
+      "70:S_i": {
+        "reason": "The ordinary simple random walk evaluated at integer time i.",
+        "row": 7
+      },
+      "70:W_i": {
+        "reason": "The position of the two-sided trajectory at integer index i.",
+        "row": 50
+      },
+      "70:W_{\\sigma\\tau}": {
+        "reason": "The trajectory evaluated at the signed stopping index, where tau and sigma are recorded separately in rows 72 and 73.",
+        "row": 50
+      },
+      "70:\\PP_z": {
+        "reason": "The subscript z is the starting vertex in the law of the walk, including in the last-exit identity.",
+        "row": 8
+      },
+      "70:\\PP_{(1+b)a}": {
+        "reason": "The law of the interlacement at the increased level in the comparison of two balls.",
+        "row": 194
+      },
+      "70:\\epsilon_{j+1}": {
+        "reason": "The next permissible deficit in the iteration.",
+        "row": 200
+      },
+      "70:\\mu_1": {
+        "reason": "The expected counting measure for one block, with j equal to one.",
+        "row": 163
+      },
+      "70:\\pi^2": {
+        "reason": "The square of the circular constant enters the capacity constant in row 28.",
+        "row": 22
+      },
+      "70:b_0": {
+        "reason": "The initial member of the sequence of relative intensity increases.",
+        "row": 201
+      },
+      "70:b_{2N}": {
+        "reason": "The expected range capacity at twice the time parameter, as in the difference of means for the two arms.",
+        "row": 79
+      },
+      "70:e^\\thetax": {
+        "reason": "The expression in the integral is exp(theta times x). The scanner joins the last two tokens in the superscript.",
+        "row": 23
+      },
+      "70:e_1": {
+        "reason": "The first member of the four coordinate vectors.",
+        "row": 15
+      },
+      "70:e_A": {
+        "reason": "Equilibrium measure for the first ball A in the comparison.",
+        "row": 9
+      },
+      "70:e_F": {
+        "reason": "Equilibrium measure for the second ball F.",
+        "row": 9
+      },
+      "70:e_{A\\cupF}": {
+        "reason": "Equilibrium measure for the union of the two balls. The command for union is followed by the symbol F.",
+        "row": 9
+      },
+      "70:h_N": {
+        "reason": "The intrinsic scale with the terminal time N as argument.",
+        "row": 30
+      },
+      "70:h_{n+1}": {
+        "reason": "The next member of the deterministic distance scale sequence.",
+        "row": 30
+      },
+      "70:h_{n_u}": {
+        "reason": "The deterministic intrinsic scale at the intensity-dependent integer defined in row 29.",
+        "row": 30
+      },
+      "70:i_{j+1}": {
+        "reason": "The next endpoint in the sequence of halved intervals.",
+        "row": 94
+      },
+      "70:m^2": {
+        "reason": "The variance bound squares the subdivision length. The conditioning and block estimates later square the lengths in rows 95 and 160.",
+        "row": 45
+      },
+      "70:r^2": {
+        "reason": "The tail estimate squares the distance threshold in the prefix bound.",
+        "row": 88
+      },
+      "70:s_{j+1}": {
+        "reason": "The next spatial scale in the lower-bound iteration.",
+        "row": 203
+      },
+      "70:u^{-1/2}": {
+        "reason": "The inverse square root of the positive interlacement level is a scale, with its underlying variable u defined at the start.",
+        "row": 2
+      }
+    },
+    "source": "49005a9c67fc49478d44bc8642900d6d6c053f31214b5915108859515f21491e"
+  },
+  "source": "49005a9c67fc49478d44bc8642900d6d6c053f31214b5915108859515f21491e",
+  "version": "1.0"
+}
